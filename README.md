@@ -13,11 +13,17 @@ This repository is currently positioned as a `research-backed product prototype`
 
 ## Preview
 
-![HBTI Cover](./docs/assets/hbti-cover.svg)
+<p align="center">
+  <img src="./docs/assets/hbti-cover.svg" alt="HBTI Cover" width="900" />
+</p>
 
-![HBTI Result Card Preview](./docs/assets/hbti-result-card-preview.svg)
+<p align="center">
+  <img src="./docs/assets/hbti-result-card-preview.svg" alt="HBTI Result Card Preview" width="720" />
+</p>
 
-![HBTI Research Stack](./docs/assets/hbti-research-stack.svg)
+<p align="center">
+  <img src="./docs/assets/hbti-research-stack.svg" alt="HBTI Research Stack" width="820" />
+</p>
 
 ## Why This Project
 
