@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f1e5"/>
+      <stop offset="100%" stop-color="#e7dcc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1320" cy="140" r="130" fill="#f1bf62" opacity="0.32"/>
+  <circle cx="210" cy="780" r="190" fill="#2d7a55" opacity="0.14"/>
+  <rect x="90" y="86" width="1420" height="728" rx="36" fill="rgba(255,250,242,0.88)" stroke="rgba(31,42,33,0.12)"/>
+  <text x="150" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#a85f2a">HBTI PROTOTYPE</text>
+  <text x="150" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" fill="#1f2a21">Metabolic-Typing</text>
+  <text x="150" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" fill="#1f2a21">Research-Backed Product Prototype</text>
+  <text x="154" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#5a665d">Behavioral questionnaire + optional biomarker inputs + validation-oriented documentation</text>
+  <rect x="150" y="486" width="220" height="60" rx="30" fill="#21543d"/>
+  <text x="260" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#fffdf8">4 Dimensions</text>
+  <rect x="390" y="486" width="220" height="60" rx="30" fill="#ffffff" stroke="rgba(31,42,33,0.12)"/>
+  <text x="500" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2a21">16 Type Codes</text>
+  <rect x="630" y="486" width="280" height="60" rx="30" fill="#ffffff" stroke="rgba(31,42,33,0.12)"/>
+  <text x="770" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2a21">Validation Roadmap</text>
+  <rect x="1020" y="180" width="360" height="460" rx="34" fill="#fffaf2" stroke="rgba(31,42,33,0.10)"/>
+  <rect x="1060" y="220" width="280" height="280" rx="28" fill="#e5f4e8"/>
+  <circle cx="1200" cy="340" r="74" fill="#f7d6c5"/>
+  <path d="M1130 332c0-52 30-88 70-88 58 0 91 34 86 102-29-31-74-44-156-14z" fill="#243e35"/>
+  <circle cx="1166" cy="379" r="8" fill="#efb4a1"/>
+  <circle cx="1234" cy="379" r="8" fill="#efb4a1"/>
+  <path d="M1174 356c8-8 19-8 27 0" fill="none" stroke="#1f2a21" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1201 356c8-8 19-8 27 0" fill="none" stroke="#1f2a21" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1183 398c10 6 25 6 35 0" fill="none" stroke="#8c3e30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1134 520c10-36 34-54 66-54 32 0 56 18 66 54v64h-132z" fill="#2f6e56"/>
+  <rect x="1080" y="676" width="240" height="42" rx="21" fill="#21543d" opacity="0.10"/>
+  <text x="1200" y="703" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#21543d">自律永动机 · FHRN</text>
+  <text x="150" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#5a665d">Built for portfolio presentation, future validation studies, and digital health exploration.</text>
+</svg>

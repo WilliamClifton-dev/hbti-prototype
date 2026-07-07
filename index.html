@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="HBTI is an exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, optional biomarker inputs, and validation-oriented research documentation."
+    />
+    <meta name="theme-color" content="#21543d" />
+    <meta property="og:title" content="HBTI Prototype" />
+    <meta
+      property="og:description"
+      content="A research-backed digital health prototype for metabolic typing in weight-management scenarios."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./docs/assets/hbti-cover.svg" />
+    <title>HBTI 代谢类型测试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">HBTI Prototype</p>
+        <h1>代谢倾向测试</h1>
+        <p class="lede">
+          用代谢与行为线索做类型划分，而不是沿用内胚型、外胚型这类过时叙事。
+        </p>
+        <div class="notice">
+          这是一个研究原型，不是医疗诊断工具。结果只能用于健康管理启发，不能替代医生判断。
+        </div>
+        <div class="hero-actions">
+          <a class="pill-link pill-primary" href="#quiz">开始测试</a>
+          <a class="pill-link pill-secondary" href="./docs/project-summary.md">查看项目简介</a>
+          <a class="pill-link pill-secondary" href="./docs/research/hbti-validation-study-plan.zh-CN.md">查看研究方案</a>
+        </div>
+      </section>
+
+      <section class="card showcase">
+        <div class="section-head">
+          <p class="eyebrow">Project Snapshot</p>
+          <h2>这不只是一个测试页</h2>
+          <p class="question-copy">
+            HBTI 被设计成一个面向 GitHub 展示的数字健康原型，同时保留继续进入量表验证和研究合作的可能性。
+          </p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Product Prototype</h3>
+            <p>包含可运行问卷、结果人格卡、卡通形象和可分享 SVG 结果卡。</p>
+          </article>
+          <article class="info-card">
+            <h3>Research Stack</h3>
+            <p>已补充研究方案、题项库、专家评审表、认知访谈提纲、数据字典和预注册草稿。</p>
+          </article>
+          <article class="info-card">
+            <h3>Health Informatics Angle</h3>
+            <p>项目强调问卷结构、变量定义、评分透明性和未来可验证路径，而不是黑箱测试。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card showcase">
+        <div class="section-head">
+          <p class="eyebrow">Repository Paths</p>
+          <h2>公开展示时最值得看的部分</h2>
+        </div>
+        <div class="link-grid">
+          <a class="doc-link" href="./README.md">
+            <strong>README</strong>
+            <span>项目定位、预览图和路线图</span>
+          </a>
+          <a class="doc-link" href="./docs/project-summary.md">
+            <strong>Project Summary</strong>
+            <span>更适合导师、面试官或合作方快速阅读</span>
+          </a>
+          <a class="doc-link" href="./docs/research/hbti-validation-study-plan.zh-CN.md">
+            <strong>Validation Plan</strong>
+            <span>完整中文验证研究方案</span>
+          </a>
+          <a class="doc-link" href="./docs/research/hbti-item-bank.zh-CN.md">
+            <strong>Item Bank</strong>
+            <span>四维候选题项池</span>
+          </a>
+          <a class="doc-link" href="./docs/research/hbti-preregistration-draft.zh-CN.md">
+            <strong>Preregistration Draft</strong>
+            <span>提前固定研究目标和分析框架</span>
+          </a>
+          <a class="doc-link" href="./docs/github-pages-deployment.md">
+            <strong>GitHub Pages Deployment</strong>
+            <span>静态部署说明和建议设置</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card" id="quiz"></section>
+      <section class="card hidden" id="result"></section>
+      <footer class="footer-note">
+        HBTI Prototype · Research-backed product prototype · Not a medical diagnosis tool
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

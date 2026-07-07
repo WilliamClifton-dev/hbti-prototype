@@ -1,0 +1,94 @@
+# Spec: HBTI Assessment Prototype
+
+## Assumptions
+
+1. This repository is currently a local prototype, not a production web app.
+2. The immediate goal is concept validation and research framing, not clinical deployment.
+3. Users will first interact through a static browser page rather than a backend service.
+4. Objective metabolic inputs are optional in this phase because no verified data pipeline exists yet.
+
+## Objective
+
+Build an HBTI (`Health Biomarker Type Indicator`) small test that replaces somatotype-style labeling with transparent metabolic and behavioral dimensions.
+
+The prototype must:
+- let a user complete a questionnaire
+- optionally add simple metabolic indicators
+- generate a readable type result
+- clearly state that the result is a research-only, non-diagnostic output
+- generate supporting research documentation for pilot study and publication preparation
+
+## Commands
+
+- Open prototype: open `index.html` in a browser
+- Review logic: inspect `app.js`
+- Review documentation: open files under `docs/`
+
+## Project Structure
+
+- `index.html` -> static entry page
+- `styles.css` -> UI styles
+- `app.js` -> questionnaire, biomarker scoring, result generation
+- `docs/specs/` -> feature and product specifications
+- `docs/decisions/` -> ADRs
+- `docs/research/` -> experiment and publication-supporting documents
+- `tasks/` -> plan and execution checklist
+- `.codex/skills/` -> local reusable agent skills
+
+## Code Style
+
+Use simple static web code with explicit data structures and transparent scoring logic.
+
+```js
+if (question.direction === config.left) {
+  dimension.left += normalized;
+  dimension.right += 1 - normalized;
+} else {
+  dimension.right += normalized;
+  dimension.left += 1 - normalized;
+}
+```
+
+Conventions:
+- keep scoring data declarative
+- prefer explicit object shapes over abstractions
+- keep result text easy to revise by non-engineers
+
+## Testing Strategy
+
+There is no automated test harness yet.
+
+Verification for this phase:
+- manual inspection of questionnaire flow
+- code-level review of score aggregation
+- manual verification that optional biomarker fields alter only intended dimensions
+- documentation review for scientific caveats and research framing
+
+## Boundaries
+
+- Always:
+  - frame HBTI as a prototype
+  - disclose non-clinical status
+  - document construct definitions and scoring assumptions
+- Ask first:
+  - adding data persistence
+  - claiming evidence-backed recommendations
+  - integrating external APIs or health devices
+- Never:
+  - market the result as diagnosis
+  - imply medical treatment or prevention claims
+  - hide the difference between self-report and biomarker data
+
+## Success Criteria
+
+- The prototype includes behavior-based questions and optional metabolic indicator inputs.
+- The result screen shows both type code and dimension-level interpretation.
+- The UI contains a clear non-diagnostic disclaimer.
+- The repository contains a spec, plan, task list, ADR, and research protocol.
+- A local reusable skill exists for future HBTI work in this repo.
+
+## Open Questions
+
+- Which biomarkers will remain in the MVP if this moves beyond prototype stage?
+- Will future scoring be heuristic, expert-weighted, or empirically calibrated from pilot data?
+- Should later versions produce only dimension scores instead of a 16-type code?

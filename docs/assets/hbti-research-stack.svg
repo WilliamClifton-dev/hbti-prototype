@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#f3eee4"/>
+  <text x="110" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="800" fill="#1f2a21">Research Stack</text>
+  <text x="112" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#5a665d">What makes HBTI more than a quiz prototype</text>
+  <g transform="translate(110,240)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Specification</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Objective, boundaries, structure, success criteria</text>
+  </g>
+  <g transform="translate(510,240)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Item Bank</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Expanded candidate items across 4 dimensions</text>
+  </g>
+  <g transform="translate(910,240)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Expert Review</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Content-validity form for domain experts</text>
+  </g>
+  <g transform="translate(110,434)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Cognitive Interviews</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Check how real users understand each item</text>
+  </g>
+  <g transform="translate(510,434)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Data Dictionary</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Variables, units, coding rules, derived fields</text>
+  </g>
+  <g transform="translate(910,434)">
+    <rect width="360" height="140" rx="28" fill="#fffaf2" stroke="rgba(31,42,33,0.12)"/>
+    <text x="34" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#21543d">Preregistration</text>
+    <text x="34" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#5a665d">Hypotheses and analysis plan fixed in advance</text>
+  </g>
+  <g transform="translate(320,628)">
+    <rect width="760" height="150" rx="30" fill="#21543d"/>
+    <text x="380" y="62" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#fffdf8">Goal</text>
+    <text x="380" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#f3efe5">Turn a memorable product prototype into a validation-ready digital health research project</text>
+  </g>
+</svg>

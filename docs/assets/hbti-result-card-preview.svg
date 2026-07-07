@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9ef"/>
+      <stop offset="100%" stop-color="#efe2ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="900" fill="#f2ecdf"/>
+  <rect x="90" y="80" width="1220" height="740" rx="38" fill="url(#cardBg)" stroke="rgba(31,42,33,0.12)"/>
+  <text x="150" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="5" fill="#a85f2a">HBTI RESULT CARD</text>
+  <text x="150" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#1f2a21">奶茶雷达</text>
+  <text x="152" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#21543d">SHCN · 诱惑感应派</text>
+  <text x="150" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#5a665d">你对高奖励碳水和口味刺激很敏锐，但只要活动和结构在线，</text>
+  <text x="150" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#5a665d">依然能把节奏拉回来。</text>
+  <rect x="150" y="474" width="410" height="160" rx="24" fill="rgba(255,255,255,0.58)" stroke="rgba(31,42,33,0.08)"/>
+  <text x="180" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a21">Top Signals</text>
+  <text x="180" y="574" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1f2a21">Sugar Sensitive 82</text>
+  <text x="180" y="610" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1f2a21">Craving Reactive 78</text>
+  <text x="180" y="646" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1f2a21">Naturally Active 66</text>
+  <rect x="880" y="160" width="300" height="300" rx="28" fill="#fff0e2" stroke="rgba(31,42,33,0.10)"/>
+  <circle cx="1030" cy="286" r="74" fill="#f7d6c5"/>
+  <path d="M960 278c0-50 28-84 66-84 57 0 90 32 86 98-27-31-72-43-152-14z" fill="#243e35"/>
+  <circle cx="996" cy="324" r="8" fill="#eca58d"/>
+  <circle cx="1064" cy="324" r="8" fill="#eca58d"/>
+  <path d="M996 306c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#1f2a21" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1038 306c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#1f2a21" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1000 350c14 12 46 12 60 0" fill="none" stroke="#8c3e30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M960 468c12-36 38-54 70-54 32 0 58 18 70 54v66H960z" fill="#b85c34"/>
+  <rect x="878" y="514" width="304" height="120" rx="24" fill="rgba(255,255,255,0.56)" stroke="rgba(31,42,33,0.08)"/>
+  <text x="912" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a21">Tags</text>
+  <text x="912" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1f2a21">甜食吸引力大 · 节律还能守住 · 需要环境管理</text>
+  <text x="150" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#5a665d">Research prototype only. Not a medical diagnosis.</text>
+</svg>

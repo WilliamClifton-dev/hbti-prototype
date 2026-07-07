@@ -1,0 +1,40 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Env files
+.env
+.env.*
+
+# Coverage / caches
+coverage/
+.cache/
+
+# Temporary exports
+*.tmp
+*.bak
+
+# Local agent and workspace metadata
+.agents/
+.codex/*
+!.codex/skills/
+.codex/skills/*
+!.codex/skills/hbti-research-and-assessment-design/
+!.codex/skills/hbti-research-and-assessment-design/SKILL.md
