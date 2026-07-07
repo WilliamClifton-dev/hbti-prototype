@@ -134,6 +134,10 @@ To run locally:
 
 This repository is already deployable as a static site.
 
+Live demo:
+
+- [https://williamclifton-dev.github.io/hbti-prototype/](https://williamclifton-dev.github.io/hbti-prototype/)
+
 Deployment notes:
 
 - [GitHub Pages Deployment Guide](./docs/github-pages-deployment.md)

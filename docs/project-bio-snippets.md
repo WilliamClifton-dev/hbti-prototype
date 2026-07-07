@@ -16,6 +16,10 @@ Short version:
 
 `Exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, biomarker-inspired inputs, and validation-oriented research documentation.`
 
+Website:
+
+`https://williamclifton-dev.github.io/hbti-prototype/`
+
 Alternative shorter version:
 
 `Research-backed digital health prototype for metabolic typing in weight-management scenarios.`
@@ -30,6 +34,10 @@ Version B:
 
 Developed a research-backed product prototype for metabolic-typing assessment, including a browser-based questionnaire, result-card generation, item-bank design, validation planning, and structured health-data documentation.
 
+Version C with live demo:
+
+Built HBTI, an exploratory digital health prototype for metabolic typing in weight-management scenarios, featuring a browser-based assessment, transparent scoring logic, type identity visualization, share-card export, and a full validation-oriented documentation stack. Live demo: `https://williamclifton-dev.github.io/hbti-prototype/`
+
 ## 3. Interview Self-Introduction
 
 Short spoken version:
@@ -39,6 +47,10 @@ I built a digital health prototype called HBTI, which tries to replace older bod
 More concise version:
 
 One of my representative projects is HBTI, an exploratory metabolic-typing prototype for weight-management scenarios. I used it to combine frontend implementation, structured questionnaire design, and validation-oriented research planning.
+
+Short version with demo:
+
+One of my representative projects is HBTI, a research-backed metabolic-typing prototype for weight-management scenarios. It includes a working web assessment, result-card generation, and a validation-ready research document stack, and I also published it as a live GitHub Pages demo.
 
 ## 4. Portfolio Summary
 
@@ -59,3 +71,7 @@ I am interested in turning it into a small validation-oriented research project 
 ## 7. Chinese Portfolio Version
 
 HBTI 是一个面向体重管理场景的探索性代谢分型原型项目。我把它设计成一个“研究驱动的产品原型”，既有可运行的前端测试、类型结果卡和卡通形象，也配套了验证研究方案、题项库、专家评审表、认知访谈提纲、数据字典和预注册草稿，用来展示我在数字健康、问卷结构化设计和健康信息系统方向上的综合能力。
+
+## 8. Chinese Resume Version
+
+我独立设计并实现了 HBTI（Health Biomarker Type Indicator）项目，这是一个面向体重管理场景的探索性数字健康原型。项目包含可在线运行的问卷测试、透明评分逻辑、类型结果卡与 SVG 分享卡，同时配套了验证研究方案、题项库、专家评审表、认知访谈提纲、数据字典和预注册草稿。在线演示：`https://williamclifton-dev.github.io/hbti-prototype/`
