@@ -22,15 +22,6 @@ Additional preview assets:
 - [Result Card Preview](./docs/assets/hbti-result-card-preview.svg)
 - [Research Stack Preview](./docs/assets/hbti-research-stack.svg)
 
-## Why This Project
-
-Many consumer-facing health tests are memorable but scientifically weak, while many research ideas never become tangible tools people can actually use.
-
-HBTI is an attempt to bridge that gap:
-
-- as a product prototype, it is interactive, visual, and easy to understand
-- as a research prototype, it is documented, scoped, and structured for future validation
-
 ## Current Prototype
 
 The current version includes:
@@ -41,6 +32,30 @@ The current version includes:
 - type nicknames, character-style result identities, and share cards
 - transparent frontend scoring logic
 - research planning documents for future validation
+
+## GitHub About
+
+Recommended repository description:
+
+`Exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, biomarker-inspired inputs, and validation-oriented research documentation.`
+
+Recommended topics:
+
+- `digital-health`
+- `health-informatics`
+- `frontend`
+- `research-prototype`
+- `questionnaire-design`
+- `weight-management`
+
+## Why This Project
+
+Many consumer-facing health tests are memorable but scientifically weak, while many research ideas never become tangible tools people can actually use.
+
+HBTI is an attempt to bridge that gap:
+
+- as a product prototype, it is interactive, visual, and easy to understand
+- as a research prototype, it is documented, scoped, and structured for future validation
 
 ## HBTI Dimensions
 
@@ -123,6 +138,20 @@ Deployment notes:
 
 - [GitHub Pages Deployment Guide](./docs/github-pages-deployment.md)
 
+## Public Positioning
+
+This repository is best understood as:
+
+- a digital health product prototype
+- a health-informatics portfolio project
+- a validation-ready research concept
+
+It is not yet:
+
+- a validated medical assessment
+- a clinical decision tool
+- a published scientific instrument
+
 ## Validation Roadmap
 
 Planned validation path:
@@ -150,20 +179,6 @@ Core docs:
 - [Cognitive Interview Guide (Chinese)](./docs/research/hbti-cognitive-interview-guide.zh-CN.md)
 - [Data Dictionary (Chinese)](./docs/research/hbti-data-dictionary.zh-CN.md)
 - [Preregistration Draft (Chinese)](./docs/research/hbti-preregistration-draft.zh-CN.md)
-
-## Positioning
-
-This repository is best understood as:
-
-- a digital health product prototype
-- a health-informatics portfolio project
-- a validation-ready research concept
-
-It is not yet:
-
-- a validated medical assessment
-- a clinical decision tool
-- a published scientific instrument
 
 ## Author Context
 
