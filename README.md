@@ -2,6 +2,12 @@
 
 HBTI (`Health Biomarker Type Indicator`) is an exploratory digital health prototype for metabolic-typing in weight-management scenarios.
 
+**Live Demo:** [https://williamclifton-dev.github.io/hbti-prototype/](https://williamclifton-dev.github.io/hbti-prototype/)
+
+**GitHub Repository:** [WilliamClifton-dev/hbti-prototype](https://github.com/WilliamClifton-dev/hbti-prototype)
+
+**One-line pitch:** A research-backed product prototype that rethinks metabolic typing beyond body-type quizzes, combining interactive assessment design with validation-oriented research planning.
+
 It is designed as an alternative to older somatotype-style narratives by combining:
 
 - self-report behavioral signals
@@ -10,6 +16,15 @@ It is designed as an alternative to older somatotype-style narratives by combini
 - validation-oriented research documentation
 
 This repository is currently positioned as a `research-backed product prototype`, not a medical or diagnostic tool.
+
+## Why Click This
+
+If you open the live demo, you can immediately see:
+
+- a browser-based HBTI assessment
+- type nicknames and character-style result identities
+- SVG-based share-card export
+- a health-informatics project that is structured for future validation, not just presentation
 
 ## Preview
 
@@ -32,21 +47,6 @@ The current version includes:
 - type nicknames, character-style result identities, and share cards
 - transparent frontend scoring logic
 - research planning documents for future validation
-
-## GitHub About
-
-Recommended repository description:
-
-`Exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, biomarker-inspired inputs, and validation-oriented research documentation.`
-
-Recommended topics:
-
-- `digital-health`
-- `health-informatics`
-- `frontend`
-- `research-prototype`
-- `questionnaire-design`
-- `weight-management`
 
 ## Why This Project
 
@@ -142,6 +142,21 @@ Deployment notes:
 
 - [GitHub Pages Deployment Guide](./docs/github-pages-deployment.md)
 
+## GitHub About
+
+Recommended repository description:
+
+`Exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, biomarker-inspired inputs, and validation-oriented research documentation.`
+
+Recommended topics:
+
+- `digital-health`
+- `health-informatics`
+- `frontend`
+- `research-prototype`
+- `questionnaire-design`
+- `weight-management`
+
 ## Public Positioning
 
 This repository is best understood as:
@@ -172,6 +187,7 @@ Planned validation path:
 
 Core docs:
 
+- [Release Notes v0.1.0](./docs/release-notes-v0.1.0.md)
 - [Project Summary](./docs/project-summary.md)
 - [Release Preparation](./docs/release-prep.md)
 - [Project Bio Snippets](./docs/project-bio-snippets.md)
