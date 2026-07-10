@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/hbti-cover.svg" alt="HBTI 代谢脾气测试预览" width="900" />
+  <img src="./docs/assets/hbti-homepage-preview.png" alt="HBTI 中文首页预览" width="900" />
 </p>
 
 HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的开源研究原型。它不按胖瘦或传统体型贴标签，而是通过自我报告题目观察进食、食欲、恢复、压力和日常活动倾向，并生成易记的类型外号与卡通结果卡。
