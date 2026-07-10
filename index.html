@@ -5,99 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="HBTI is an exploratory metabolic-typing prototype for weight-management scenarios, combining questionnaire logic, optional biomarker inputs, and validation-oriented research documentation."
+      content="16 道题，发现你的代谢脾气。HBTI 是一个观察进食、恢复、压力和日常活动倾向的开源研究原型。"
     />
     <meta name="theme-color" content="#21543d" />
-    <meta property="og:title" content="HBTI Prototype" />
+    <meta property="og:title" content="HBTI 代谢脾气测试" />
     <meta
       property="og:description"
-      content="A research-backed digital health prototype for metabolic typing in weight-management scenarios."
+      content="你更像自律永动机、奶茶雷达，还是压力囤囤兽？约 2 分钟，不登录，不上传答案。"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://williamclifton-dev.github.io/hbti-prototype/" />
+    <link rel="canonical" href="https://williamclifton-dev.github.io/hbti-prototype/" />
     <meta property="og:image" content="./docs/assets/hbti-cover.svg" />
-    <title>HBTI 代谢类型测试</title>
+    <title>HBTI 代谢脾气测试</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="shell">
       <section class="hero">
-        <p class="eyebrow">HBTI Prototype</p>
-        <h1>代谢倾向测试</h1>
+        <div class="hero-topline">
+          <p class="eyebrow">HBTI · 代谢脾气测试</p>
+          <span class="prototype-badge">研究原型</span>
+        </div>
+        <h1>你的身体是哪种<br />「代谢脾气」？</h1>
         <p class="lede">
-          用代谢与行为线索做类型划分，而不是沿用内胚型、外胚型这类过时叙事。
+          16 道题，看看你更像「自律永动机」「奶茶雷达」，还是「压力囤囤兽」。
+          不按胖瘦贴标签，只观察进食、恢复、压力和日常活动的倾向。
         </p>
-        <div class="notice">
-          这是一个研究原型，不是医疗诊断工具。结果只能用于健康管理启发，不能替代医生判断。
+        <div class="trust-strip" aria-label="测试说明">
+          <span>约 2 分钟</span>
+          <span>16 道选择题</span>
+          <span>无需登录</span>
+          <span>不上传答案</span>
         </div>
         <div class="hero-actions">
-          <a class="pill-link pill-primary" href="#quiz">开始测试</a>
-          <a class="pill-link pill-secondary" href="./docs/project-summary.md">查看项目简介</a>
-          <a class="pill-link pill-secondary" href="./docs/research/hbti-validation-study-plan.zh-CN.md">查看研究方案</a>
+          <a class="pill-link pill-primary" href="#quiz">开始测我的代谢脾气</a>
+          <a class="text-link" href="#about">先了解它靠不靠谱</a>
         </div>
+        <p class="micro-disclaimer">结果用于自我观察，不是医学诊断或疾病风险判断。</p>
       </section>
 
-      <section class="card showcase">
-        <div class="section-head">
-          <p class="eyebrow">Project Snapshot</p>
-          <h2>这不只是一个测试页</h2>
-          <p class="question-copy">
-            HBTI 被设计成一个面向 GitHub 展示的数字健康原型，同时保留继续进入量表验证和研究合作的可能性。
-          </p>
+      <section class="identity-preview" aria-label="结果示例">
+        <article><strong>自律永动机</strong><span>节律稳 · 恢复快 · 爱活动</span></article>
+        <article><strong>奶茶雷达</strong><span>对甜食敏感 · 容易被口味吸引</span></article>
+        <article><strong>压力囤囤兽</strong><span>压力、食欲和省电反应互相拉扯</span></article>
+      </section>
+
+      <section class="card quiz-shell" id="quiz"></section>
+      <section class="card hidden" id="result"></section>
+
+      <section class="card showcase" id="about">
+        <div class="section-head about-head">
+          <div>
+            <p class="eyebrow">这套测试目前靠谱吗？</p>
+            <h2>它是可验证的研究原型，不是医学结论</h2>
+          </div>
+          <a class="pill-link pill-secondary" href="https://github.com/WilliamClifton-dev/hbti-prototype">查看 GitHub</a>
         </div>
         <div class="info-grid">
           <article class="info-card">
-            <h3>Product Prototype</h3>
-            <p>包含可运行问卷、结果人格卡、卡通形象和可分享 SVG 结果卡。</p>
+            <span class="info-number">01</span>
+            <h3>透明评分</h3>
+            <p>题目、四个维度和评分逻辑均公开，不做黑箱判断。</p>
           </article>
           <article class="info-card">
-            <h3>Research Stack</h3>
-            <p>已补充研究方案、题项库、专家评审表、认知访谈提纲、数据字典和预注册草稿。</p>
+            <span class="info-number">02</span>
+            <h3>主动标注局限</h3>
+            <p>目前未完成医学和心理测量学验证，不替代专业建议。</p>
           </article>
           <article class="info-card">
-            <h3>Health Informatics Angle</h3>
-            <p>项目强调问卷结构、变量定义、评分透明性和未来可验证路径，而不是黑箱测试。</p>
+            <span class="info-number">03</span>
+            <h3>准备验证</h3>
+            <p>已整理题项库、专家评审、认知访谈和预注册方案。</p>
           </article>
-        </div>
-      </section>
-
-      <section class="card showcase">
-        <div class="section-head">
-          <p class="eyebrow">Repository Paths</p>
-          <h2>公开展示时最值得看的部分</h2>
         </div>
         <div class="link-grid">
-          <a class="doc-link" href="./README.md">
-            <strong>README</strong>
-            <span>项目定位、预览图和路线图</span>
-          </a>
-          <a class="doc-link" href="./docs/project-summary.md">
-            <strong>Project Summary</strong>
-            <span>更适合导师、面试官或合作方快速阅读</span>
-          </a>
           <a class="doc-link" href="./docs/research/hbti-validation-study-plan.zh-CN.md">
-            <strong>Validation Plan</strong>
-            <span>完整中文验证研究方案</span>
+            <strong>验证研究方案</strong>
+            <span>研究目标、样本与统计分析计划</span>
           </a>
           <a class="doc-link" href="./docs/research/hbti-item-bank.zh-CN.md">
-            <strong>Item Bank</strong>
-            <span>四维候选题项池</span>
+            <strong>候选题项库</strong>
+            <span>四个维度的扩展题目与筛选思路</span>
           </a>
           <a class="doc-link" href="./docs/research/hbti-preregistration-draft.zh-CN.md">
-            <strong>Preregistration Draft</strong>
-            <span>提前固定研究目标和分析框架</span>
-          </a>
-          <a class="doc-link" href="./docs/github-pages-deployment.md">
-            <strong>GitHub Pages Deployment</strong>
-            <span>静态部署说明和建议设置</span>
+            <strong>预注册草稿</strong>
+            <span>提前固定研究假设和分析边界</span>
           </a>
         </div>
       </section>
 
-      <section class="card" id="quiz"></section>
-      <section class="card hidden" id="result"></section>
-      <footer class="footer-note">
-        HBTI Prototype · Research-backed product prototype · Not a medical diagnosis tool
-      </footer>
+      <footer class="footer-note">HBTI · 开源研究原型 · 数据仅在当前浏览器中计算</footer>
     </main>
 
     <script src="./app.js"></script>

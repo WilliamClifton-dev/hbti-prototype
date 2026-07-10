@@ -1,62 +1,61 @@
-# HBTI Prototype
+# HBTI 代谢脾气测试
 
-HBTI (`Health Biomarker Type Indicator`) is an exploratory digital health prototype for metabolic-typing in weight-management scenarios.
-
-**Live Demo:** [https://williamclifton-dev.github.io/hbti-prototype/](https://williamclifton-dev.github.io/hbti-prototype/)
-
-**GitHub Repository:** [WilliamClifton-dev/hbti-prototype](https://github.com/WilliamClifton-dev/hbti-prototype)
-
-**One-line pitch:** A research-backed product prototype that rethinks metabolic typing beyond body-type quizzes, combining interactive assessment design with validation-oriented research planning.
-
-It is designed as an alternative to older somatotype-style narratives by combining:
-
-- self-report behavioral signals
-- optional metabolic proxy inputs
-- transparent scoring logic
-- validation-oriented research documentation
-
-This repository is currently positioned as a `research-backed product prototype`, not a medical or diagnostic tool.
-
-## Why Click This
-
-If you open the live demo, you can immediately see:
-
-- a browser-based HBTI assessment
-- type nicknames and character-style result identities
-- SVG-based share-card export
-- a health-informatics project that is structured for future validation, not just presentation
-
-## Preview
+> 16 道题，用约 2 分钟看看你更像「自律永动机」「奶茶雷达」，还是「压力囤囤兽」。
 
 <p align="center">
-  <img src="./docs/assets/hbti-cover.svg" alt="HBTI Cover" width="900" />
+  <a href="https://williamclifton-dev.github.io/hbti-prototype/"><strong>立即在线体验</strong></a>
+  ·
+  <a href="./docs/research/hbti-validation-study-plan.zh-CN.md">查看验证研究方案</a>
 </p>
 
-Additional preview assets:
+<p align="center">
+  <img src="./docs/assets/hbti-cover.svg" alt="HBTI 代谢脾气测试预览" width="900" />
+</p>
 
-- [Result Card Preview](./docs/assets/hbti-result-card-preview.svg)
-- [Research Stack Preview](./docs/assets/hbti-research-stack.svg)
+HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的开源研究原型。它不按胖瘦或传统体型贴标签，而是通过自我报告题目观察进食、食欲、恢复、压力和日常活动倾向，并生成易记的类型外号与卡通结果卡。
 
-## Current Prototype
+**项目定位：研究支持的产品原型，不是医学诊断工具，也尚未获得医学或心理测量学验证。**
 
-The current version includes:
+## 为什么值得体验
 
-- a browser-based HBTI assessment
-- 4 dimensions and 16 type-code combinations
-- optional biomarker-inspired input fields
-- type nicknames, character-style result identities, and share cards
-- transparent frontend scoring logic
-- research planning documents for future validation
+- 中文逐题作答，16 道题约 2 分钟完成
+- 4 个维度、16 种类型代码和贴近生活的中文外号
+- 结果包含卡通形象、倾向解释和可导出的分享卡
+- 无需登录，答案仅在当前浏览器中计算，不上传或保存
+- 题目、评分逻辑、研究计划与验证缺口全部公开
 
-## Why This Project
+## 当前版本
 
-Many consumer-facing health tests are memorable but scientifically weak, while many research ideas never become tangible tools people can actually use.
+当前原型已经包含：
 
-HBTI is an attempt to bridge that gap:
+- 一次一题的浏览器问卷与进度反馈
+- 可选的代谢相关指标输入
+- 透明的前端计分逻辑
+- 类型外号、卡通形象和 SVG 分享卡
+- 候选题项库、专家评审表、认知访谈提纲、预注册草稿和验证研究方案
 
-- as a product prototype, it is interactive, visual, and easy to understand
-- as a research prototype, it is documented, scoped, and structured for future validation
+## 项目边界
 
+HBTI 目前只能用于产品探索、自我观察和研究设计演示。它不能用于疾病筛查、风险预测、治疗建议或替代医生判断。
+
+当前仍缺少：
+
+- 已完成的专家评审和认知访谈
+- 真实受试者的预测试与正式样本
+- 信度、结构效度、效标效度与重测信度证据
+- 临床有效性和跨人群稳定性证据
+
+因此，类型结果应被理解为“当前规则下的倾向描述”，而不是稳定人格或医学结论。
+
+## 本地运行
+
+本项目没有构建步骤或第三方依赖。克隆仓库后直接用浏览器打开 `index.html` 即可。
+
+```powershell
+git clone https://github.com/WilliamClifton-dev/hbti-prototype.git
+cd hbti-prototype
+start index.html
+```
 ## HBTI Dimensions
 
 1. `F / S`

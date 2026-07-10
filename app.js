@@ -297,62 +297,121 @@ const BIOMARKERS = [
   }
 ];
 
+const quizState = {
+  currentIndex: 0,
+  answers: {}
+};
+
 function renderQuiz() {
-  const options = [
-    "非常不同意",
-    "不同意",
-    "不确定",
-    "同意",
-    "非常同意"
-  ];
+  quizState.currentIndex = 0;
+  quizState.answers = {};
+  renderQuestionStep();
+}
+
+function renderQuestionStep() {
+  const options = ["非常不同意", "不同意", "不确定", "同意", "非常同意"];
+  const question = QUESTIONS[quizState.currentIndex];
+  const progress = Math.round(((quizState.currentIndex + 1) / QUESTIONS.length) * 100);
+  const selectedValue = quizState.answers[question.id];
+  let isAdvancing = false;
 
   quizEl.innerHTML = `
-    <div>
-      <h2>回答 16 个问题</h2>
-      <p class="question-copy">按你最近 2 到 3 个月的大多数状态作答，不按理想状态作答。</p>
+    <div class="quiz-header">
+      <div>
+        <p class="eyebrow">第 ${quizState.currentIndex + 1} / ${QUESTIONS.length} 题</p>
+        <h2>凭最近 2 至 3 个月的真实状态回答</h2>
+      </div>
+      <strong>${progress}%</strong>
     </div>
-    ${QUESTIONS.map(
-      (question, index) => `
-        <article class="question">
-          <p class="eyebrow">Q${index + 1}</p>
-          <h3 class="question-title">${question.title}</h3>
-          <p class="dimension-copy">${question.hint}</p>
-          <div class="scale">
-            ${options
-              .map(
-                (option, valueIndex) => `
-                  <label>
-                    <span>${option}</span>
-                    <input type="radio" name="${question.id}" value="${valueIndex + 1}" />
-                  </label>
-                `
-              )
-              .join("")}
-          </div>
-        </article>
-      `
-    ).join("")}
-    <article class="question">
-      <p class="eyebrow">Optional Biomarkers</p>
-      <h3 class="question-title">补充代谢指标</h3>
-      <p class="dimension-copy">
-        这些字段都是可选项，只作为探索性修正信号使用。留空不会影响基础问卷结果。
-      </p>
-      <div class="field-grid">
-        ${BIOMARKERS.map(
-          (field) => `
-            <div class="field">
-              <label for="${field.id}">${field.label}</label>
-              <input id="${field.id}" name="${field.id}" type="${field.type}" step="${field.step}" min="0" />
-              <small>${field.hint}</small>
-            </div>
-          `
-        ).join("")}
+    <div class="progress-track" aria-label="测试进度 ${progress}%">
+      <span style="width:${progress}%"></span>
+    </div>
+    <article class="question-step">
+      <p class="question-kicker">不要选理想中的自己</p>
+      <h3 class="question-step-title">${question.title}</h3>
+      <p class="dimension-copy">${question.hint}</p>
+      <div class="answer-list" role="group" aria-label="请选择符合程度">
+        ${options
+          .map(
+            (option, index) => `
+              <button
+                class="answer-option ${selectedValue === index + 1 ? "selected" : ""}"
+                type="button"
+                data-value="${index + 1}"
+                aria-pressed="${selectedValue === index + 1}"
+              >
+                <span>${index + 1}</span>
+                <strong>${option}</strong>
+              </button>
+            `
+          )
+          .join("")}
       </div>
     </article>
-    <div class="actions">
-      <button class="secondary" id="reset-btn" type="button">清空重做</button>
-      <button class="primary" id="submit-btn" type="button">生成 HBTI 结果</button>
+    <div class="quiz-nav">
+      <button class="secondary" id="previous-question" type="button" ${quizState.currentIndex === 0 ? "disabled" : ""}>上一题</button>
+      <span>选择后自动进入下一题</span>
+    </div>
+  `;
+
+  document.querySelectorAll(".answer-option").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (isAdvancing) return;
+      isAdvancing = true;
+      quizState.answers[question.id] = Number(button.dataset.value);
+      document.querySelectorAll(".answer-option").forEach((item) => {
+        item.classList.remove("selected");
+        item.setAttribute("aria-pressed", "false");
+        item.disabled = true;
+      });
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+
+      window.setTimeout(() => {
+        if (quizState.currentIndex < QUESTIONS.length - 1) {
+          quizState.currentIndex += 1;
+          renderQuestionStep();
+          quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          renderCompletionStep();
+        }
+      }, 180);
+    });
+  });
+
+  document.getElementById("previous-question").addEventListener("click", () => {
+    if (quizState.currentIndex > 0) {
+      quizState.currentIndex -= 1;
+      renderQuestionStep();
+    }
+  });
+}
+
+function renderCompletionStep() {
+  quizEl.innerHTML = `
+    <div class="completion-panel">
+      <p class="eyebrow">16 / 16 已完成</p>
+      <h2>你的代谢脾气已经拼好了</h2>
+      <p class="question-copy">可以直接看结果。若你手边刚好有指标，也可以选填，让结果多一点参考信息。</p>
+      <details class="biomarker-details">
+        <summary>选填代谢指标（不填写也能出结果）</summary>
+        <div class="field-grid">
+          ${BIOMARKERS.map(
+            (field) => `
+              <div class="field">
+                <label for="${field.id}">${field.label}</label>
+                <input id="${field.id}" name="${field.id}" type="${field.type}" step="${field.step}" min="0" inputmode="decimal" />
+                <small>${field.hint}</small>
+              </div>
+            `
+          ).join("")}
+        </div>
+      </details>
+      <div class="actions completion-actions">
+        <button class="secondary" id="reset-btn" type="button">重新作答</button>
+        <button class="primary result-button" id="submit-btn" type="button">查看我的 HBTI 结果</button>
+      </div>
+      <p class="privacy-note">答案只在当前页面计算，不会上传或保存。</p>
     </div>
   `;
 
@@ -361,37 +420,24 @@ function renderQuiz() {
 }
 
 function resetQuiz() {
-  document.querySelectorAll('input[type="radio"]').forEach((input) => {
-    input.checked = false;
-  });
-  document.querySelectorAll('input[type="number"]').forEach((input) => {
-    input.value = "";
-  });
+  quizState.currentIndex = 0;
+  quizState.answers = {};
   resultEl.classList.add("hidden");
   resultEl.innerHTML = "";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderQuestionStep();
+  quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function handleSubmit() {
-  const answers = {};
   const biomarkers = {};
-
-  for (const question of QUESTIONS) {
-    const checked = document.querySelector(`input[name="${question.id}"]:checked`);
-    if (!checked) {
-      alert("还有题目未作答。");
-      return;
-    }
-    answers[question.id] = Number(checked.value);
-  }
 
   for (const field of BIOMARKERS) {
     const input = document.getElementById(field.id);
-    const value = input.value.trim();
+    const value = input ? input.value.trim() : "";
     biomarkers[field.id] = value === "" ? null : Number(value);
   }
 
-  const result = scoreAnswers(answers, biomarkers);
+  const result = scoreAnswers(quizState.answers, biomarkers);
   renderResult(result);
   resultEl.classList.remove("hidden");
   resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
