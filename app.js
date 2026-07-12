@@ -615,8 +615,6 @@ function buildAvatarSvg(type, identity) {
       <path d="M176 234h30c3 3 4 7 4 14h-34v-14Z" fill="${colors.shoe}" />
       <circle cx="88" cy="226" r="18" fill="${colors.accent}" opacity="0.12" />
       ${propMarkup}
-      <rect x="26" y="222" width="98" height="28" rx="14" fill="rgba(255,255,255,0.72)" />
-      <text x="75" y="241" text-anchor="middle" font-size="14" font-weight="800" fill="${colors.accent}">${identity.nickname}</text>
     </svg>
   `;
 }
