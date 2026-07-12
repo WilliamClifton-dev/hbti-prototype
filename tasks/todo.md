@@ -22,3 +22,8 @@
   - Acceptance: README explains prototype purpose, structure, and research docs.
   - Verify: Open `README.md`.
   - Files: `README.md`
+
+- [x] Task: Replace result avatars with an original low-poly character system
+  - Acceptance: All 16 types have coherent faceted characters, dimension-driven variation, and no embedded text overlap.
+  - Verify: Render the 16-type gallery and inspect desktop/share-card scale output in a browser.
+  - Files: `app.js`, `docs/assets/hbti-all-types-preview.png`, `docs/specs/hbti-assessment.md`

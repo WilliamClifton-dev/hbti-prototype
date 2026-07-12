@@ -87,6 +87,14 @@ Verification for this phase:
 - The repository contains a spec, plan, task list, ADR, and research protocol.
 - A local reusable skill exists for future HBTI work in this repo.
 
+### Character system
+
+- All 16 results use one original low-poly character family with angular faces, limbs, clothing planes, and flat shadows.
+- The four dimensions remain visually traceable: `F/S` controls the environment palette, `H/C` the clothing and expression, `R/W` the posture and hair, and `N/D` the handheld prop.
+- Characters contain no embedded nickname text, so result and share-card layouts cannot collide with labels.
+- The artwork stays readable at both the full result size and the 132 px share-card size.
+- The visual system is an engagement device only and does not imply medical validity or diagnostic categories.
+
 ## Open Questions
 
 - Which biomarkers will remain in the MVP if this moves beyond prototype stage?

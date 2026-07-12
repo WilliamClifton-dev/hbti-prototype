@@ -163,37 +163,37 @@ const TYPE_IDENTITIES = {
     oneLiner: "你通常能稳住节律，但在能量赤字下会进入精打细算模式。",
     vibe: ["耐饿能力不错", "恢复相对稳定", "节食时容易省电"]
   },
-  FHCN: {
+  FCRN: {
     nickname: "会吃会练星人",
     archetype: "灵活贪鲜派",
     oneLiner: "底层代谢弹性不错，但对好吃的也很有感，属于会享受也会收得住的一型。",
     vibe: ["进餐适应性强", "嘴巴很诚实", "动起来就能拉回状态"]
   },
-  FHCD: {
+  FCRD: {
     nickname: "真香掌控者",
     archetype: "克制拉扯派",
     oneLiner: "你能感知饱腹，但奖励型食物仍然很有号召力，尤其在疲劳时更明显。",
     vibe: ["平时不算乱", "遇到好吃的会动摇", "节能防御要提防"]
   },
-  FWRN: {
+  FHWN: {
     nickname: "硬撑推进器",
     archetype: "高压输出派",
     oneLiner: "你天生像台推进器，能扛能冲，但如果把恢复优势用过头，也会突然掉线。",
     vibe: ["输出欲强", "抗压表面不错", "需要主动安排恢复"]
   },
-  FWRD: {
+  FHWD: {
     nickname: "熬夜扛把子",
     archetype: "顶着干派",
     oneLiner: "你能硬顶一阵，但代价常常延后出现，容易在压力后进入疲惫和节能状态。",
     vibe: ["能扛事", "恢复被透支", "后劲容易掉"]
   },
-  FWCN: {
+  FCWN: {
     nickname: "失控小火箭",
     archetype: "冲刺爆发派",
     oneLiner: "状态好时像火箭，状态差时也容易被情绪和压力点燃，是高波动高感染力的一型。",
     vibe: ["节奏起伏大", "压力会放大食欲", "活动量能救场"]
   },
-  FWCD: {
+  FCWD: {
     nickname: "报复性干饭王",
     archetype: "高压补偿派",
     oneLiner: "你最需要的不是更狠的计划，而是减少压力透支和报复性补偿的循环。",
@@ -211,37 +211,37 @@ const TYPE_IDENTITIES = {
     oneLiner: "你偏向稳一点、慢一点，吃和动都需要更聪明的分配，而不是硬拼。",
     vibe: ["对碳水更谨慎", "能量分配保守", "容易节能防御"]
   },
-  SHCN: {
+  SCRN: {
     nickname: "奶茶雷达",
     archetype: "诱惑感应派",
     oneLiner: "你对高奖励碳水和口味刺激很敏锐，但只要活动和结构在线，依然能把节奏拉回来。",
     vibe: ["甜食吸引力大", "节律还能守住", "需要环境管理"]
   },
-  SHCD: {
+  SCRD: {
     nickname: "碳水心动选手",
     archetype: "快乐囤积派",
     oneLiner: "这类人最容易和高奖励食物建立深连接，越疲惫越想靠吃来补情绪和能量。",
     vibe: ["容易想吃点什么", "喜欢口感奖励", "节食时更难稳"]
   },
-  SWRN: {
+  SHWN: {
     nickname: "高压陀螺",
     archetype: "紧绷维持派",
     oneLiner: "你能一边扛压一边推进，但身体对压力和碳水波动都比较敏感，需要更稳的恢复底盘。",
     vibe: ["压力感应强", "恢复会牵动食欲", "忙起来停不下"]
   },
-  SWRD: {
+  SHWD: {
     nickname: "一累就省电",
     archetype: "防御预警派",
     oneLiner: "这是很典型的‘一累就乱、一少吃就省电’类型，所有策略都应该从减压和防崩开始。",
     vibe: ["高压容易失衡", "节食容易低能量", "需要慢变量策略"]
   },
-  SWCN: {
+  SCWN: {
     nickname: "情绪点单员",
     archetype: "敏感补偿派",
     oneLiner: "你的食欲、情绪和压力耦合度比较高，最有效的改变往往不是管住嘴，而是先换环境和作息。",
     vibe: ["压力放大嘴馋", "甜食容易上头", "状态好坏差很多"]
   },
-  SWCD: {
+  SCWD: {
     nickname: "压力囤囤兽",
     archetype: "防御蓄能派",
     oneLiner: "这是最容易被压力、奖励性进食和节能防御同时拉扯的一型，适合从最低摩擦的稳定习惯入手。",
@@ -557,64 +557,91 @@ function getTypeIdentity(type) {
 }
 
 function buildAvatarSvg(type, identity) {
-  const palette = {
-    F: { bg: "#e5f4e8", accent: "#2d7a55", emblem: "#f2b84b" },
-    S: { bg: "#fff0e2", accent: "#c7672f", emblem: "#e34f4f" },
-    H: { shirt: "#2f6e56", cheeks: "#f0b6a4" },
-    C: { shirt: "#b85c34", cheeks: "#eca58d" },
-    R: { hair: "#243e35", aura: "#9ad7b6" },
-    W: { hair: "#55352d", aura: "#f0b48c" },
-    N: { prop: "spark", shoe: "#376f8a" },
-    D: { prop: "shield", shoe: "#7a5d3c" }
-  };
+  const fuel = type[0] === "F"
+    ? { bg: "#dfece7", plane: "#c4dcd4", accent: "#26736b", light: "#53a59a" }
+    : { bg: "#f1e7dc", plane: "#e3d0bc", accent: "#9a593d", light: "#c9825d" };
+  const appetite = type[1] === "H"
+    ? { coat: "#315f63", coatLight: "#4f8183", detail: "#d9ede7" }
+    : { coat: "#8b4f55", coatLight: "#b06a70", detail: "#f2d8c4" };
+  const recovery = type[2] === "R"
+    ? { hair: "#263b3d", hairLight: "#52696a", tilt: 0 }
+    : { hair: "#4a3637", hairLight: "#755459", tilt: -5 };
+  const active = type[3] === "N";
+  const typeIndex = Object.keys(TYPE_IDENTITIES).indexOf(type);
+  const skin = typeIndex % 3 === 0
+    ? { base: "#d9a47f", light: "#efc29e", shade: "#b97d5f" }
+    : typeIndex % 3 === 1
+      ? { base: "#ecc4a5", light: "#f5d8bf", shade: "#c99170" }
+      : { base: "#c88967", light: "#dfa985", shade: "#9e654f" };
 
-  const colors = {
-    bg: palette[type[0]].bg,
-    accent: palette[type[0]].accent,
-    emblem: palette[type[0]].emblem,
-    shirt: palette[type[1]].shirt,
-    cheeks: palette[type[1]].cheeks,
-    hair: palette[type[2]].hair,
-    aura: palette[type[2]].aura,
-    shoe: palette[type[3]].shoe
-  };
+  const hairMarkup = typeIndex % 4 === 0
+    ? `<polygon points="99,91 119,52 161,43 195,67 184,93 151,73 122,91" fill="${recovery.hair}" />
+       <polygon points="119,52 161,43 151,73 122,91" fill="${recovery.hairLight}" />`
+    : typeIndex % 4 === 1
+      ? `<polygon points="98,91 109,55 148,42 192,59 199,91 174,74 143,67 119,94" fill="${recovery.hair}" />
+         <polygon points="109,55 148,42 143,67 119,94" fill="${recovery.hairLight}" />`
+      : typeIndex % 4 === 2
+        ? `<polygon points="97,94 102,61 135,43 180,48 202,76 187,99 168,70 125,76" fill="${recovery.hair}" />
+           <polygon points="102,61 135,43 125,76 97,94" fill="${recovery.hairLight}" />`
+        : `<polygon points="96,91 119,49 154,40 194,62 201,88 175,72 142,67 117,94" fill="${recovery.hair}" />
+           <polygon points="119,49 154,40 142,67 117,94" fill="${recovery.hairLight}" />`;
 
-  const propMarkup =
-    type[3] === "N"
-      ? `<path d="M206 204c12-18 25-19 32-2-17-2-24 6-27 19-9-5-10-11-5-17Z" fill="${colors.emblem}" />
-         <circle cx="224" cy="186" r="7" fill="${colors.accent}" />`
-      : `<path d="M202 188l20-12 20 12v24c0 20-19 28-20 29-1-1-20-9-20-29v-24Z" fill="${colors.emblem}" />
-         <path d="M222 186v47" stroke="${colors.accent}" stroke-width="4" stroke-linecap="round" />`;
+  const expressionMarkup = type[1] === "C"
+    ? `<polygon points="122,110 135,106 134,111" fill="#263536" />
+       <polygon points="162,106 176,110 163,111" fill="#263536" />
+       <polyline points="137,133 149,139 164,132" fill="none" stroke="#874d43" stroke-width="3" />`
+    : `<polygon points="121,107 134,107 132,112" fill="#263536" />
+       <polygon points="163,107 176,107 165,112" fill="#263536" />
+       <polyline points="137,134 150,137 163,133" fill="none" stroke="#874d43" stroke-width="3" />`;
 
-  const eyeMarkup =
-    type[2] === "R"
-      ? `<path d="M115 130c7-7 18-7 25 0" stroke="#1f2a21" stroke-width="4" stroke-linecap="round" fill="none" />
-         <path d="M164 130c7-7 18-7 25 0" stroke="#1f2a21" stroke-width="4" stroke-linecap="round" fill="none" />`
-      : `<circle cx="128" cy="132" r="5" fill="#1f2a21" />
-         <circle cx="176" cy="132" r="5" fill="#1f2a21" />`;
+  const propMarkup = active
+    ? `<g transform="translate(5 -2)">
+         <polygon points="211,154 238,140 248,151 226,169" fill="${fuel.light}" />
+         <polygon points="238,140 252,144 248,151" fill="${fuel.accent}" />
+         <polygon points="218,146 226,125 234,141" fill="#e3b84f" />
+         <polygon points="226,125 241,136 234,141" fill="#f2cf63" />
+       </g>`
+    : `<g>
+         <polygon points="210,135 239,145 235,184 217,199 202,180 201,145" fill="#d8b658" />
+         <polygon points="201,145 220,153 217,199 202,180" fill="#b8943e" />
+         <polygon points="220,153 239,145 235,184 217,199" fill="#e8cd78" />
+         <polyline points="210,168 217,175 231,157" fill="none" stroke="#405b58" stroke-width="4" />
+       </g>`;
 
-  const mouthMarkup =
-    type[1] === "C"
-      ? `<path d="M132 166c10 12 31 12 41 0" stroke="#8c3e30" stroke-width="4" stroke-linecap="round" fill="none" />`
-      : `<path d="M136 162c11 6 25 6 36 0" stroke="#8c3e30" stroke-width="4" stroke-linecap="round" fill="none" />`;
+  const postureTransform = `rotate(${recovery.tilt} 150 174)`;
 
   return `
     <svg viewBox="0 0 280 280" role="img" aria-label="${type} ${identity.nickname}">
-      <rect width="280" height="280" rx="32" fill="${colors.bg}" />
-      <circle cx="56" cy="52" r="22" fill="${colors.aura}" opacity="0.7" />
-      <circle cx="228" cy="46" r="16" fill="${colors.emblem}" opacity="0.8" />
-      <circle cx="140" cy="118" r="56" fill="#f7d6c5" />
-      <path d="M86 116c0-39 25-66 54-66 47 0 68 27 66 76-21-23-54-33-120-10Z" fill="${colors.hair}" />
-      <circle cx="111" cy="149" r="7" fill="${colors.cheeks}" opacity="0.7" />
-      <circle cx="193" cy="149" r="7" fill="${colors.cheeks}" opacity="0.7" />
-      ${eyeMarkup}
-      ${mouthMarkup}
-      <path d="M95 208c8-27 27-41 45-41s37 14 45 41v27H95v-27Z" fill="${colors.shirt}" />
-      <rect x="123" y="174" width="34" height="22" rx="10" fill="#f7d6c5" />
-      <path d="M104 234h30v14h-34c0-8 2-12 4-14Z" fill="${colors.shoe}" />
-      <path d="M176 234h30c3 3 4 7 4 14h-34v-14Z" fill="${colors.shoe}" />
-      <circle cx="88" cy="226" r="18" fill="${colors.accent}" opacity="0.12" />
-      ${propMarkup}
+      <rect width="280" height="280" fill="${fuel.bg}" />
+      <polygon points="0,0 112,0 50,96 0,130" fill="${fuel.plane}" />
+      <polygon points="280,0 280,116 221,75" fill="${fuel.light}" opacity="0.42" />
+      <polygon points="0,235 112,197 280,231 280,280 0,280" fill="#ffffff" opacity="0.58" />
+      <ellipse cx="151" cy="246" rx="83" ry="12" fill="#536260" opacity="0.13" />
+      <g transform="${postureTransform}">
+        <polygon points="114,143 174,143 190,207 99,207" fill="${appetite.coat}" />
+        <polygon points="114,143 144,150 142,207 99,207" fill="${appetite.coatLight}" />
+        <polygon points="144,150 174,143 190,207 142,207" fill="${appetite.coat}" />
+        <polygon points="132,142 145,159 157,142" fill="${appetite.detail}" />
+        <polygon points="83,155 114,143 107,174 72,187 65,177" fill="${appetite.coatLight}" />
+        <polygon points="72,187 107,174 101,186 74,197 60,188 65,177" fill="${skin.base}" />
+        <polygon points="174,143 203,157 219,142 227,151 205,180 184,171" fill="${appetite.coat}" />
+        <polygon points="219,142 227,151 239,145 232,133" fill="${skin.light}" />
+        <polygon points="111,205 143,205 137,239 101,239" fill="#33494a" />
+        <polygon points="143,205 182,205 196,239 158,239" fill="#263b3d" />
+        <polygon points="101,239 137,239 134,249 92,249" fill="${fuel.accent}" />
+        <polygon points="158,239 196,239 205,249 162,249" fill="${fuel.accent}" />
+        <polygon points="124,136 162,136 159,151 130,151" fill="${skin.base}" />
+        <polygon points="102,80 126,61 174,65 194,89 181,132 153,145 119,134 98,109" fill="${skin.base}" />
+        <polygon points="102,80 145,69 143,140 119,134 98,109" fill="${skin.light}" />
+        <polygon points="145,69 174,65 194,89 181,132 153,145 143,140" fill="${skin.base}" />
+        <polygon points="181,96 194,89 188,119 178,124" fill="${skin.shade}" />
+        <polygon points="143,98 153,119 142,126" fill="${skin.shade}" />
+        ${hairMarkup}
+        ${expressionMarkup}
+        ${propMarkup}
+      </g>
+      <polygon points="32,49 43,30 54,49 43,67" fill="${fuel.accent}" opacity="0.78" />
+      <polygon points="237,76 245,63 253,76 245,89" fill="${appetite.detail}" opacity="0.9" />
     </svg>
   `;
 }
@@ -734,7 +761,7 @@ function buildShareCardSvg(result) {
   const metricLines = topDimensions
     .map(
       (item, index) =>
-        `<text x="420" y="${210 + index * 34}" font-size="20" font-weight="700" fill="#1f2a21">${escapeXml(
+        `<text x="${380 + index * 220}" y="278" font-size="16" font-weight="700" fill="#1f2a21">${escapeXml(
           item.label
         )} ${item.value}</text>`
     )
