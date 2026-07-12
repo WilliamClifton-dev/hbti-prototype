@@ -688,7 +688,7 @@ function createShareCardMarkup(result) {
       <div class="share-card" id="share-card">
         <div class="share-header">
           <div>
-            <div class="share-mark">HBTI Result Card</div>
+            <div class="share-mark">HBTI 结果卡</div>
             <h4 class="share-type">${result.identity.nickname}</h4>
             <p class="share-subtitle">${result.type} · ${result.identity.archetype}</p>
           </div>
@@ -707,12 +707,12 @@ function createShareCardMarkup(result) {
           </div>
         </div>
         <div class="share-footer">
-          <span>研究原型，不是医疗诊断</span>
-          <span>Health Biomarker Type Indicator</span>
+          <span>研究原型，不用于医疗诊断</span>
+          <span>四维行为与代谢倾向摘要</span>
         </div>
       </div>
       <div class="share-actions">
-        <button class="secondary" id="download-share-card" type="button">下载 SVG 分享卡</button>
+        <button class="secondary" id="download-share-card" type="button">下载中文分享卡</button>
       </div>
     </section>
   `;
@@ -769,16 +769,16 @@ function buildShareCardSvg(result) {
       <rect x="40" y="40" width="1120" height="550" rx="28" fill="none" stroke="rgba(31,42,33,0.15)" stroke-dasharray="8 8" />
       <rect x="86" y="120" width="250" height="250" rx="28" fill="rgba(255,255,255,.72)" stroke="rgba(31,42,33,.12)" />
       ${avatarSvg}
-      <text x="380" y="118" font-size="20" font-weight="800" letter-spacing="4" fill="#a85f2a">HBTI RESULT CARD</text>
+      <text x="380" y="118" font-size="20" font-weight="800" letter-spacing="4" fill="#63798a">HBTI 代谢脾气</text>
       <text x="380" y="190" font-size="64" font-weight="800" fill="#1f2a21">${escapeXml(result.identity.nickname)}</text>
-      <text x="380" y="232" font-size="30" font-weight="700" fill="#21543d">${escapeXml(
+      <text x="380" y="232" font-size="30" font-weight="700" fill="#29465b">${escapeXml(
         `${result.type} · ${result.identity.archetype}`
       )}</text>
       ${oneLinerMarkup}
       ${metricLines}
       ${summaryMarkup}
-      <text x="86" y="560" font-size="18" fill="#5a665d">Research prototype only. Not a medical diagnosis.</text>
-      <text x="830" y="560" font-size="18" fill="#5a665d">Health Biomarker Type Indicator</text>
+      <text x="86" y="560" font-size="18" fill="#5a665d">研究原型，仅用于自我观察与研究展示。</text>
+      <text x="820" y="560" font-size="18" fill="#5a665d">Health Biomarker Type Indicator</text>
     </svg>
   `;
 }
@@ -835,7 +835,7 @@ function setupShareCardDownload(result) {
 function renderResult(result) {
   resultEl.innerHTML = `
     <div>
-      <p class="eyebrow">Your HBTI</p>
+      <p class="eyebrow">你的 HBTI</p>
       <div class="type-badge">${result.type}</div>
       <div class="hero-card">
         <section class="avatar-card">
@@ -846,7 +846,7 @@ function renderResult(result) {
         <section class="identity-card">
           <p class="archetype">${result.identity.archetype}</p>
           <h2 class="nickname">${result.identity.nickname}</h2>
-          <p class="result-copy">你的代谢倾向类型是 ${result.type}</p>
+          <p class="result-copy">四维组合编码：${result.type}</p>
           <div class="trait-chips">
             ${result.identity.vibe.map((tag) => `<span>${tag}</span>`).join("")}
           </div>
@@ -855,7 +855,7 @@ function renderResult(result) {
         </section>
       </div>
       <div class="notice">
-        结果仅表示行为与代谢代理信号的启发式组合，不代表临床诊断、疾病风险分层或医疗建议。
+        本结果来自问卷与可选代理指标的启发式组合，用于倾向描述，不代表临床诊断、疾病分层或医疗建议。
       </div>
     </div>
     <div class="result-grid">
@@ -873,7 +873,7 @@ function renderResult(result) {
         .join("")}
     </div>
     <section class="result-panel">
-      <h3>建议的起步动作</h3>
+      <h3>推荐起步动作</h3>
       <ul>
         ${result.actions.map((tip) => `<li>${tip}</li>`).join("")}
       </ul>
