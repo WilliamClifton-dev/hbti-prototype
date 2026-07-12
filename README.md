@@ -124,8 +124,11 @@ What does **not** exist yet:
 ```text
 .
 ├─ index.html                 # Static prototype entry page
-├─ styles.css                 # UI styles
-├─ app.js                     # Assessment logic, type identities, result rendering
+├─ styles.css                 # Shared UI styles
+├─ assessment.css             # Landing and questionnaire flow styles
+├─ guidance.css               # Goal, safety, and AI-handoff styles
+├─ hbti-data.js               # Questions, type identities, and field configuration
+├─ app.js                     # Assessment logic and result rendering
 ├─ AGENTS.md                  # Project-level working rules
 ├─ docs/
 │  ├─ project-summary.md      # Portfolio-style project overview

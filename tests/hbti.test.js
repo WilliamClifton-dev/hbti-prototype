@@ -4,7 +4,8 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 function loadHbti() {
-  const source = `${fs.readFileSync("app.js", "utf8")}
+  const source = `${fs.readFileSync("hbti-data.js", "utf8")}
+    ${fs.readFileSync("app.js", "utf8")}
     globalThis.__hbti = {
       BIOMARKERS,
       QUESTIONS,

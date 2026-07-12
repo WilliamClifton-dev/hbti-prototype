@@ -27,8 +27,11 @@ The prototype must:
 ## Project Structure
 
 - `index.html` -> static entry page
-- `styles.css` -> UI styles
-- `app.js` -> questionnaire, biomarker scoring, result generation
+- `styles.css` -> shared UI styles
+- `assessment.css` -> landing and questionnaire flow styles
+- `guidance.css` -> goal, safety, and AI-handoff styles
+- `hbti-data.js` -> questionnaire, type narratives, and input configuration
+- `app.js` -> scoring, validation, and result generation
 - `docs/specs/` -> feature and product specifications
 - `docs/decisions/` -> ADRs
 - `docs/research/` -> experiment and publication-supporting documents
