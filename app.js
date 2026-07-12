@@ -145,8 +145,22 @@ const DIMENSIONS = {
 };
 
 const TYPE_BLURBS = {
-  FSRN: "你可能更适合从规律训练、稳定蛋白质摄入和高日常活动量中获益，属于相对稳健型画像。",
-  SCWD: "你可能同时受到碳水波动、压力和节能防御的影响，更适合先稳定恢复与饮食结构，而不是激进节食。",
+  FHRN: "进餐适应、饥饿节律、恢复和日常活动均较稳定。适合建立清晰计划并持续推进，但仍需避免把良好状态当成无限恢复能力。",
+  FHRD: "进餐与恢复节律相对稳定，但能量不足时活动欲望可能下降。调整体重宜采用温和节奏，同时观察步数、疲劳和训练表现。",
+  FCRN: "代谢适应和活动倾向较好，但口味、环境或情绪可能推动额外进食。重点不是更严限制，而是管理零食环境和进餐边界。",
+  FCRD: "平时适应性尚可，疲劳或热量限制时更容易出现嘴馋与省电反应。适合稳定餐次、保留饱腹食物，并避免激进节食。",
+  FHWN: "活动和推进能力较强，但睡眠与压力会明显影响食欲和恢复。适合规律训练，同时把睡眠和减压作为计划中的固定任务。",
+  FHWD: "能维持基本饮食节律，但高压后可能同时出现疲惫和活动下降。应先恢复作息，再逐步增加训练或调整能量摄入。",
+  FCWN: "活动量能帮助维持状态，但压力与奖励性进食容易制造波动。适合用固定进餐、训练节奏和替代性减压降低失控概率。",
+  FCWD: "压力、嘴馋和节能反应容易形成补偿循环。优先稳定睡眠、餐次和最低活动量，不宜依靠极端控制换取短期变化。",
+  SHRN: "对碳水和餐后波动较敏感，但饥饿、恢复和活动较稳定。适合提高蛋白质与纤维比例，并通过规律活动维持状态。",
+  SHRD: "对碳水波动较敏感，能量不足时也可能降低活动。适合小幅、持续调整饮食结构，避免同时大幅减量和增加训练。",
+  SCRN: "高奖励食物吸引力较强，但恢复和活动仍是可利用优势。适合优化食物环境、安排稳定正餐，并保留规律运动。",
+  SCRD: "碳水波动、奖励性进食和节能倾向可能互相强化。重点是提高饱腹质量、减少触发环境，并采用保守调整速度。",
+  SHWN: "碳水敏感和压力反应较明显，但饥饿节律与活动基础尚可。应先稳定睡眠和餐食结构，再逐步提高训练要求。",
+  SHWD: "压力、碳水波动和活动下降容易同时出现。适合从睡眠、规律正餐和可维持步数开始，不宜追求快速体重变化。",
+  SCWN: "压力和食物奖励容易放大食欲波动，但活动仍可帮助找回节奏。适合先管理触发场景，再建立稳定运动与进餐习惯。",
+  SCWD: "压力、奖励性进食与节能防御可能同时拉扯。优先建立最低摩擦的睡眠、餐次和活动底线，不建议激进节食。",
   default: "这是一个代谢倾向画像，不是固定命运。你的关键价值不在标签本身，而在知道该优先调整什么。"
 };
 
@@ -256,46 +270,79 @@ const BIOMARKERS = [
   {
     id: "waist",
     label: "腰围（cm）",
-    hint: "可选。腰围偏高时，作为 `S` 倾向的弱修正信号。",
+    hint: "可选。作为中心性肥胖相关代理指标单独展示，不改变类型。",
     type: "number",
-    step: "0.1"
+    step: "0.1",
+    min: 40,
+    max: 200
   },
   {
     id: "fastingGlucose",
     label: "空腹血糖（mmol/L）",
-    hint: "可选。较高数值会轻度推高 `S` 倾向。",
+    hint: "可选。作为糖代谢相关代理指标单独展示，不改变类型。",
     type: "number",
-    step: "0.1"
+    step: "0.1",
+    min: 2,
+    max: 30
   },
   {
     id: "triglycerides",
     label: "甘油三酯（mmol/L）",
-    hint: "可选。较高数值会轻度推高 `S` 倾向。",
+    hint: "可选。作为脂代谢相关代理指标单独展示，不改变类型。",
     type: "number",
-    step: "0.1"
+    step: "0.1",
+    min: 0.2,
+    max: 20
   },
   {
     id: "restingHeartRate",
     label: "静息心率（bpm）",
-    hint: "可选。较高数值会轻度推高 `W` 倾向。",
+    hint: "可选。作为恢复相关代理指标单独展示，不改变类型。",
     type: "number",
-    step: "1"
+    step: "1",
+    min: 30,
+    max: 220
   },
   {
     id: "sleepHours",
     label: "平均睡眠时长（小时）",
-    hint: "可选。偏低时长会轻度推高 `W` 倾向。",
+    hint: "可选。作为恢复相关行为指标单独展示，不改变类型。",
     type: "number",
-    step: "0.5"
+    step: "0.5",
+    min: 2,
+    max: 14
   },
   {
     id: "dailySteps",
     label: "平均每日步数",
-    hint: "可选。较高步数会轻度推高 `N` 倾向，较低步数会轻度推高 `D` 倾向。",
+    hint: "可选。作为日常活动指标单独展示，不改变类型。",
     type: "number",
-    step: "100"
+    step: "100",
+    min: 0,
+    max: 80000
   }
 ];
+
+const GOALS = {
+  "fat-loss": "减脂",
+  fitness: "增肌 / 健身",
+  lifestyle: "改善生活方式"
+};
+
+const PROFILE_FIELDS = [
+  { id: "age", label: "年龄", min: 18, max: 80, step: 1, unit: "岁" },
+  { id: "height", label: "身高", min: 120, max: 230, step: 0.1, unit: "cm" },
+  { id: "weight", label: "体重", min: 30, max: 300, step: 0.1, unit: "kg" }
+];
+
+const RISK_FLAGS = {
+  diabetes: "糖尿病或正在接受血糖相关治疗",
+  cardiovascular: "心血管疾病或运动时胸痛、晕厥",
+  pregnancy: "妊娠或产后恢复期",
+  eatingDisorder: "进食障碍史或当前存在明显异常进食",
+  medication: "正在使用可能影响体重、食欲或代谢的药物",
+  injury: "存在影响训练的损伤或疼痛"
+};
 
 const quizState = {
   currentIndex: 0,
@@ -392,21 +439,86 @@ function renderCompletionStep() {
     <div class="completion-panel">
       <p class="eyebrow">16 / 16 已完成</p>
       <h2>你的代谢脾气已经拼好了</h2>
-      <p class="question-copy">可以直接看结果。若你手边刚好有指标，也可以选填，让结果多一点参考信息。</p>
+      <p class="question-copy">选择当前目标，结果会给出对应起步方向。其他资料均可选填，只在当前页面使用。</p>
+      <fieldset class="goal-picker">
+        <legend>你现在最想改善什么？</legend>
+        <div class="goal-options">
+          ${Object.entries(GOALS)
+            .map(
+              ([value, label], index) => `
+                <label class="goal-option">
+                  <input type="radio" name="goal" value="${value}" ${index === 0 ? "checked" : ""} />
+                  <span>${label}</span>
+                </label>
+              `
+            )
+            .join("")}
+        </div>
+      </fieldset>
       <details class="biomarker-details">
-        <summary>选填代谢指标（不填写也能出结果）</summary>
+        <summary>选填基础情况（用于生成 AI 咨询摘要）</summary>
+        <div class="field-grid">
+          ${PROFILE_FIELDS.map(
+            (field) => `
+              <div class="field">
+                <label for="${field.id}">${field.label}（${field.unit}）</label>
+                <input id="${field.id}" name="${field.id}" type="number" step="${field.step}" min="${field.min}" max="${field.max}" inputmode="decimal" />
+                <small>合理范围：${field.min} 至 ${field.max} ${field.unit}</small>
+              </div>
+            `
+          ).join("")}
+          <div class="field">
+            <label for="sex">生理性别</label>
+            <select id="sex" name="sex">
+              <option value="">不填写</option>
+              <option value="female">女</option>
+              <option value="male">男</option>
+              <option value="other">其他 / 不便回答</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trainingExperience">训练经验</label>
+            <select id="trainingExperience" name="trainingExperience">
+              <option value="">不填写</option>
+              <option value="none">暂无规律训练</option>
+              <option value="beginner">少于 1 年</option>
+              <option value="regular">1 至 3 年</option>
+              <option value="experienced">3 年以上</option>
+            </select>
+          </div>
+        </div>
+      </details>
+      <details class="biomarker-details">
+        <summary>选填客观指标（独立参考，不改变问卷类型）</summary>
         <div class="field-grid">
           ${BIOMARKERS.map(
             (field) => `
               <div class="field">
                 <label for="${field.id}">${field.label}</label>
-                <input id="${field.id}" name="${field.id}" type="${field.type}" step="${field.step}" min="0" inputmode="decimal" />
+                <input id="${field.id}" name="${field.id}" type="${field.type}" step="${field.step}" min="${field.min}" max="${field.max}" inputmode="decimal" />
                 <small>${field.hint}</small>
               </div>
             `
           ).join("")}
         </div>
       </details>
+      <details class="biomarker-details risk-details">
+        <summary>选填安全情况（用于限制建议范围）</summary>
+        <div class="risk-options">
+          ${Object.entries(RISK_FLAGS)
+            .map(
+              ([value, label]) => `
+                <label class="risk-option">
+                  <input type="checkbox" name="riskFlags" value="${value}" />
+                  <span>${label}</span>
+                </label>
+              `
+            )
+            .join("")}
+        </div>
+        <p class="privacy-note">勾选后只显示安全分流提示，不用于诊断，也不会上传。</p>
+      </details>
+      <div class="form-errors hidden" id="form-errors" role="alert"></div>
       <div class="actions completion-actions">
         <button class="secondary" id="reset-btn" type="button">重新作答</button>
         <button class="primary result-button" id="submit-btn" type="button">查看我的 HBTI 结果</button>
@@ -429,21 +541,91 @@ function resetQuiz() {
 }
 
 function handleSubmit() {
-  const biomarkers = {};
+  const rawBiomarkers = {};
 
   for (const field of BIOMARKERS) {
     const input = document.getElementById(field.id);
-    const value = input ? input.value.trim() : "";
-    biomarkers[field.id] = value === "" ? null : Number(value);
+    rawBiomarkers[field.id] = input ? input.value.trim() : "";
   }
 
-  const result = scoreAnswers(quizState.answers, biomarkers);
+  const rawContext = {
+    goal: document.querySelector('input[name="goal"]:checked')?.value,
+    age: document.getElementById("age")?.value,
+    height: document.getElementById("height")?.value,
+    weight: document.getElementById("weight")?.value,
+    sex: document.getElementById("sex")?.value,
+    trainingExperience: document.getElementById("trainingExperience")?.value,
+    riskFlags: Array.from(document.querySelectorAll('input[name="riskFlags"]:checked')).map((input) => input.value)
+  };
+  const contextResult = normalizeUserContext(rawContext);
+  const biomarkerResult = normalizeNumericFields(rawBiomarkers, BIOMARKERS);
+  const errors = [...contextResult.errors, ...biomarkerResult.errors];
+
+  if (errors.length > 0) {
+    const errorEl = document.getElementById("form-errors");
+    errorEl.innerHTML = `<strong>请检查以下内容：</strong><ul>${errors.map((error) => `<li>${error}</li>`).join("")}</ul>`;
+    errorEl.classList.remove("hidden");
+    errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const result = scoreAnswers(quizState.answers, biomarkerResult.value);
+  result.userContext = contextResult.value;
+  result.goalActions = recommendForGoal(result.dimensionResults, contextResult.value.goal);
+  result.aiBrief = buildAiBrief(result, contextResult.value);
   renderResult(result);
   resultEl.classList.remove("hidden");
   resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function scoreAnswers(answers, biomarkers) {
+function normalizeNumericFields(rawValues, fields) {
+  const value = {};
+  const errors = [];
+
+  for (const field of fields) {
+    const raw = String(rawValues[field.id] ?? "").trim();
+    if (raw === "") {
+      value[field.id] = null;
+      continue;
+    }
+
+    const numericValue = Number(raw);
+    if (!Number.isFinite(numericValue) || numericValue < field.min || numericValue > field.max) {
+      errors.push(`${field.label}应在 ${field.min} 至 ${field.max} 之间。`);
+      value[field.id] = null;
+      continue;
+    }
+    value[field.id] = numericValue;
+  }
+
+  return { isValid: errors.length === 0, errors, value };
+}
+
+function normalizeUserContext(rawContext = {}) {
+  const numericResult = normalizeNumericFields(rawContext, PROFILE_FIELDS);
+  const goal = Object.hasOwn(GOALS, rawContext.goal) ? rawContext.goal : "lifestyle";
+  const allowedSex = ["", "female", "male", "other"];
+  const allowedExperience = ["", "none", "beginner", "regular", "experienced"];
+  const riskFlags = Array.isArray(rawContext.riskFlags)
+    ? rawContext.riskFlags.filter((flag) => Object.hasOwn(RISK_FLAGS, flag))
+    : [];
+
+  return {
+    isValid: numericResult.isValid,
+    errors: numericResult.errors,
+    value: {
+      goal,
+      ...numericResult.value,
+      sex: allowedSex.includes(rawContext.sex) ? rawContext.sex : "",
+      trainingExperience: allowedExperience.includes(rawContext.trainingExperience)
+        ? rawContext.trainingExperience
+        : "",
+      riskFlags
+    }
+  };
+}
+
+function scoreAnswers(answers, biomarkers = {}) {
   const bucket = {
     FS: { left: 0, right: 0, count: 0 },
     HC: { left: 0, right: 0, count: 0 },
@@ -453,6 +635,9 @@ function scoreAnswers(answers, biomarkers) {
 
   for (const question of QUESTIONS) {
     const raw = answers[question.id];
+    if (!Number.isFinite(raw) || raw < 1 || raw > 5) {
+      throw new Error(`Invalid answer for ${question.id}`);
+    }
     const normalized = (raw - 1) / 4;
     const dimension = bucket[question.dimension];
     const config = DIMENSIONS[question.dimension];
@@ -468,13 +653,11 @@ function scoreAnswers(answers, biomarkers) {
     dimension.count += 1;
   }
 
-  applyBiomarkerModifiers(bucket, biomarkers);
-
   const letters = [];
   const dimensionResults = Object.entries(bucket).map(([key, value]) => {
     const config = DIMENSIONS[key];
     const leftScore = Math.round((value.left / value.count) * 100);
-    const rightScore = Math.round((value.right / value.count) * 100);
+    const rightScore = 100 - leftScore;
     const chosen = leftScore >= rightScore ? config.left : config.right;
     letters.push(chosen);
 
@@ -494,41 +677,8 @@ function scoreAnswers(answers, biomarkers) {
     identity,
     dimensionResults,
     summary: summarizeType(type),
-    actions: recommendActions(dimensionResults),
     biomarkerNotes: summarizeBiomarkers(biomarkers)
   };
-}
-
-function applyBiomarkerModifiers(bucket, biomarkers) {
-  const addSignal = (dimensionKey, side, amount) => {
-    if (!amount) {
-      return;
-    }
-    bucket[dimensionKey][side] += amount;
-    bucket[dimensionKey].count += amount;
-  };
-
-  if (biomarkers.waist !== null && biomarkers.waist >= 90) {
-    addSignal("FS", "right", 0.6);
-  }
-  if (biomarkers.fastingGlucose !== null && biomarkers.fastingGlucose >= 5.6) {
-    addSignal("FS", "right", 0.8);
-  }
-  if (biomarkers.triglycerides !== null && biomarkers.triglycerides >= 1.7) {
-    addSignal("FS", "right", 0.6);
-  }
-  if (biomarkers.restingHeartRate !== null && biomarkers.restingHeartRate >= 75) {
-    addSignal("RW", "right", 0.5);
-  }
-  if (biomarkers.sleepHours !== null && biomarkers.sleepHours < 6.5) {
-    addSignal("RW", "right", 0.7);
-  }
-  if (biomarkers.dailySteps !== null && biomarkers.dailySteps >= 9000) {
-    addSignal("ND", "left", 0.7);
-  }
-  if (biomarkers.dailySteps !== null && biomarkers.dailySteps < 5000) {
-    addSignal("ND", "right", 0.7);
-  }
 }
 
 function summarizeType(type) {
@@ -646,50 +796,64 @@ function buildAvatarSvg(type, identity) {
   `;
 }
 
-function recommendActions(dimensionResults) {
-  const tips = [];
+function recommendForGoal(dimensionResults, goal) {
+  const chosen = Object.fromEntries(dimensionResults.map((item) => [item.key, item.chosen]));
+  const recommendations = {
+    "fat-loss": [
+      chosen.HC === "C" ? "先减少高奖励食物触发场景，再考虑热量调整。" : "利用稳定饥饿节律，建立固定正餐和蛋白质来源。",
+      chosen.ND === "D" ? "采用保守调整速度，同时监测步数、疲劳和训练表现。" : "保留日常步数和低强度活动，避免只依赖正式训练。",
+      chosen.RW === "W" ? "先把睡眠和压力恢复列为第一优先级。" : "维持规律恢复，不把当前耐受当成无限恢复能力。"
+    ],
+    fitness: [
+      chosen.RW === "W" ? "先稳定睡眠，再逐步增加训练量和强度。" : "可规律推进训练，但每周保留恢复监测。",
+      chosen.FS === "S" ? "将碳水优先安排在训练前后，并搭配蛋白质与纤维。" : "围绕训练安排稳定餐次，避免长期能量摄入不足。",
+      chosen.ND === "D" ? "训练外活动可能随疲劳下降，需要同时观察步数。" : "利用较高活动倾向，但避免把额外活动当成恢复替代品。"
+    ],
+    lifestyle: [
+      chosen.RW === "W" ? "固定起床时间和睡前减压流程。" : "保持稳定睡眠窗口，继续观察恢复变化。",
+      chosen.HC === "C" ? "记录一周压力、场景与嘴馋触发点。" : "保持规律正餐，继续利用饱腹反馈。",
+      chosen.ND === "D" ? "设置容易完成的最低步数，不追求突然翻倍。" : "把步行和零碎活动保持为日常底盘。"
+    ]
+  };
 
-  for (const item of dimensionResults) {
-    if (item.key === "FS" && item.chosen === "S") {
-      tips.push("优先控制精制碳水密度，先把早餐和午餐改成高蛋白 + 高纤维组合。");
-    }
-    if (item.key === "FS" && item.chosen === "F") {
-      tips.push("你对进餐节律的适应性可能较好，可以尝试更清晰的餐次结构，而不是零碎吃。");
-    }
-    if (item.key === "HC" && item.chosen === "C") {
-      tips.push("先处理食物环境和情绪触发点，不要只靠意志力做热量控制。");
-    }
-    if (item.key === "HC" && item.chosen === "H") {
-      tips.push("利用你的饱腹反馈优势，把固定蛋白质目标做成长期习惯。");
-    }
-    if (item.key === "RW" && item.chosen === "W") {
-      tips.push("恢复是你的第一杠杆。先稳定睡眠，再谈更激进的训练或饮食方案。");
-    }
-    if (item.key === "RW" && item.chosen === "R") {
-      tips.push("你可能能承受更规律的运动安排，但仍要避免把恢复优势误判成无限恢复。");
-    }
-    if (item.key === "ND" && item.chosen === "D") {
-      tips.push("减脂时要同时监控步数、体温感受和疲劳感，避免一边吃少一边活动量下滑。");
-    }
-    if (item.key === "ND" && item.chosen === "N") {
-      tips.push("自发活动是你的代谢资产，适合把步数和低强度活动作为长期主轴。");
-    }
-  }
+  return recommendations[goal] || recommendations.lifestyle;
+}
 
-  return tips;
+function buildAiBrief(result, context) {
+  const sexLabels = { female: "女", male: "男", other: "其他 / 不便回答" };
+  const trainingLabels = {
+    none: "暂无规律训练",
+    beginner: "少于 1 年",
+    regular: "1 至 3 年",
+    experienced: "3 年以上"
+  };
+  const profile = [
+    context.age !== null ? `年龄：${context.age} 岁` : null,
+    context.sex ? `生理性别：${sexLabels[context.sex]}` : null,
+    context.height !== null ? `身高：${context.height} cm` : null,
+    context.weight !== null ? `体重：${context.weight} kg` : null,
+    context.trainingExperience ? `训练经验：${trainingLabels[context.trainingExperience]}` : null
+  ].filter(Boolean);
+  const risks = context.riskFlags.map((flag) => RISK_FLAGS[flag]);
+  const riskInstruction = risks.length > 0
+    ? "我存在上述安全情况。不要提供具体热量缺口或高强度训练方案，不要建议停药或改药；请先说明应咨询医生、注册营养师或合格教练的问题。"
+    : "如信息不足，请先提问；不要作疾病诊断、药物调整或替代专业医疗判断。";
+
+  return `我的目标：${GOALS[context.goal]}\nHBTI 类型：${result.type}（${result.identity.nickname}）\n综合评价：${result.summary}\n基础情况：${profile.length > 0 ? profile.join("；") : "未填写"}\n安全情况：${risks.length > 0 ? risks.join("；") : "未填写特殊情况"}\n\n请基于以上信息：\n1. 给出未来 4 周饮食、活动、训练与睡眠的起步框架。\n2. 按优先级解释每项建议，并标注还缺少哪些信息。\n3. 把 HBTI 当作尚未完成医学和心理测量学验证的研究原型，不把类型当作诊断。\n4. ${riskInstruction}`;
 }
 
 function summarizeBiomarkers(biomarkers) {
   const notes = [];
+  const hasValue = (value) => Number.isFinite(value);
 
-  if (biomarkers.fastingGlucose !== null || biomarkers.triglycerides !== null || biomarkers.waist !== null) {
-    notes.push("你填写了一部分糖代谢或中心性肥胖相关代理指标，这些输入只用于轻度修正 `F/S` 维度。");
+  if (hasValue(biomarkers.fastingGlucose) || hasValue(biomarkers.triglycerides) || hasValue(biomarkers.waist)) {
+    notes.push("你填写了糖代谢、脂代谢或腰围代理指标；当前仅并列展示，不改变 `F/S` 问卷结果。");
   }
-  if (biomarkers.restingHeartRate !== null || biomarkers.sleepHours !== null) {
-    notes.push("你填写了恢复相关代理指标，这些输入只用于轻度修正 `R/W` 维度。");
+  if (hasValue(biomarkers.restingHeartRate) || hasValue(biomarkers.sleepHours)) {
+    notes.push("你填写了恢复相关代理指标；当前仅并列展示，不改变 `R/W` 问卷结果。");
   }
-  if (biomarkers.dailySteps !== null) {
-    notes.push("你填写了步数数据，这个输入只用于轻度修正 `N/D` 维度。");
+  if (hasValue(biomarkers.dailySteps)) {
+    notes.push("你填写了步数数据；当前仅并列展示，不改变 `N/D` 问卷结果。");
   }
   if (notes.length === 0) {
     notes.push("本次结果完全来自问卷作答，没有加入额外指标修正。");
@@ -857,7 +1021,25 @@ function setupShareCardDownload(result) {
   });
 }
 
+function setupAiBriefCopy(result) {
+  const button = document.getElementById("copy-ai-brief");
+  const textarea = document.getElementById("ai-brief");
+  if (!button || !textarea) return;
+
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(result.aiBrief);
+    } catch (_error) {
+      textarea.focus();
+      textarea.select();
+      document.execCommand("copy");
+    }
+    button.textContent = "已复制，可粘贴给 AI";
+  });
+}
+
 function renderResult(result) {
+  const hasRiskFlags = result.userContext.riskFlags.length > 0;
   resultEl.innerHTML = `
     <div>
       <p class="eyebrow">你的 HBTI</p>
@@ -880,8 +1062,13 @@ function renderResult(result) {
         </section>
       </div>
       <div class="notice">
-        本结果来自问卷与可选代理指标的启发式组合，用于倾向描述，不代表临床诊断、疾病分层或医疗建议。
+        本类型仅由问卷启发式评分生成；可选客观指标独立展示，不参与类型判定。本结果不代表临床诊断、疾病分层或医疗建议。
       </div>
+      ${
+        hasRiskFlags
+          ? `<div class="notice safety-notice"><strong>安全分流：</strong>你勾选了需要专业判断的情况。以下内容只保留一般健康教育方向，不提供具体热量缺口、高强度训练或药物建议。</div>`
+          : ""
+      }
     </div>
     <div class="result-grid">
       ${result.dimensionResults
@@ -898,10 +1085,20 @@ function renderResult(result) {
         .join("")}
     </div>
     <section class="result-panel">
-      <h3>推荐起步动作</h3>
+      <p class="eyebrow">${GOALS[result.userContext.goal]}</p>
+      <h3>针对当前目标的起步动作</h3>
       <ul>
-        ${result.actions.map((tip) => `<li>${tip}</li>`).join("")}
+        ${result.goalActions.map((tip) => `<li>${tip}</li>`).join("")}
       </ul>
+    </section>
+    <section class="result-panel ai-brief-panel">
+      <p class="eyebrow">继续咨询</p>
+      <h3>复制这份摘要去问 AI</h3>
+      <p class="dimension-copy">摘要包含目标、类型、基础情况与安全边界。AI 仍可能出错，涉及疾病、用药或明显不适时应咨询专业人员。</p>
+      <textarea id="ai-brief" readonly aria-label="可复制给 AI 的 HBTI 咨询摘要">${escapeXml(result.aiBrief)}</textarea>
+      <div class="share-actions">
+        <button class="primary" id="copy-ai-brief" type="button">复制 AI 咨询摘要</button>
+      </div>
     </section>
     <section class="result-panel">
       <h3>本次指标使用说明</h3>
@@ -913,6 +1110,7 @@ function renderResult(result) {
   `;
 
   setupShareCardDownload(result);
+  setupAiBriefCopy(result);
 }
 
 renderQuiz();

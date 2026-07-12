@@ -27,3 +27,8 @@
   - Acceptance: All 16 types have coherent faceted characters, dimension-driven variation, and no embedded text overlap.
   - Verify: Render the 16-type gallery and inspect desktop/share-card scale output in a browser.
   - Files: `app.js`, `docs/assets/hbti-all-types-preview.png`, `docs/specs/hbti-assessment.md`
+
+- [x] Task: Add goal-aware summaries, AI handoff, and safety validation
+  - Acceptance: All 16 types have concise summaries; users can select a goal, optionally add bounded local context, receive safety routing, and copy a structured AI consultation brief.
+  - Verify: Run `node --test tests/hbti.test.js` and inspect desktop/mobile result screenshots.
+  - Files: `app.js`, `styles.css`, `tests/hbti.test.js`, `README.md`, `docs/specs/hbti-assessment.md`

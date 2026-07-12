@@ -61,7 +61,9 @@ There is no automated test harness yet.
 Verification for this phase:
 - manual inspection of questionnaire flow
 - code-level review of score aggregation
-- manual verification that optional biomarker fields alter only intended dimensions
+- automated verification that all 16 legal type codes resolve correctly
+- automated verification that optional objective indicators do not alter questionnaire type
+- automated verification of numeric ranges and AI-summary safety routing
 - documentation review for scientific caveats and research framing
 
 ## Boundaries
@@ -83,6 +85,8 @@ Verification for this phase:
 
 - The prototype includes behavior-based questions and optional metabolic indicator inputs.
 - The result screen shows both type code and dimension-level interpretation.
+- The result screen supports three user goals and generates a copyable, non-diagnostic AI consultation brief.
+- Optional objective indicators are displayed separately and do not alter the questionnaire-derived type.
 - The UI contains a clear non-diagnostic disclaimer.
 - The repository contains a spec, plan, task list, ADR, and research protocol.
 - A local reusable skill exists for future HBTI work in this repo.

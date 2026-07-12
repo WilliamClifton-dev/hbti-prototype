@@ -174,7 +174,8 @@ h1 {
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 12px 14px;
   border-radius: 16px;
@@ -182,6 +183,10 @@ h1 {
   background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
   font: inherit;
+}
+
+.field select {
+  min-height: 48px;
 }
 
 .field small {
@@ -843,6 +848,8 @@ button:disabled {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
   outline: 3px solid rgba(99, 121, 138, 0.35);
   outline-offset: 3px;
@@ -871,6 +878,119 @@ summary:focus-visible {
 .biomarker-details .field-grid {
   padding: 0 20px 20px;
   margin-top: 0;
+}
+
+.goal-picker {
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.goal-picker legend {
+  margin-bottom: 12px;
+  color: var(--strong);
+  font-weight: 800;
+}
+
+.goal-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.goal-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.goal-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.goal-option span {
+  display: grid;
+  min-height: 52px;
+  padding: 10px 12px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--strong);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.goal-option input:checked + span {
+  border-color: var(--strong);
+  background: var(--strong);
+  color: #fff;
+}
+
+.goal-option input:focus-visible + span {
+  outline: 3px solid rgba(99, 121, 138, 0.35);
+  outline-offset: 3px;
+}
+
+.risk-options {
+  display: grid;
+  gap: 10px;
+  padding: 0 20px 4px;
+}
+
+.risk-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  line-height: 1.5;
+}
+
+.risk-option input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--strong);
+}
+
+.risk-details .privacy-note {
+  padding: 0 20px 18px;
+}
+
+.form-errors {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(153, 65, 54, 0.32);
+  border-radius: 12px;
+  background: rgba(153, 65, 54, 0.08);
+  color: #793a32;
+}
+
+.form-errors ul {
+  margin-bottom: 0;
+}
+
+.safety-notice {
+  border-color: rgba(153, 65, 54, 0.28);
+  background: rgba(153, 65, 54, 0.08);
+}
+
+.ai-brief-panel textarea {
+  width: 100%;
+  min-height: 300px;
+  margin-top: 14px;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(247, 248, 247, 0.9);
+  color: var(--ink);
+  font: 14px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 .completion-actions {
@@ -912,7 +1032,8 @@ summary:focus-visible {
 
   .identity-preview,
   .value-strip,
-  .answer-list {
+  .answer-list,
+  .goal-options {
     grid-template-columns: 1fr;
   }
 

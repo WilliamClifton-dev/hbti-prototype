@@ -39,6 +39,9 @@ HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的�
 - 一次一题的浏览器问卷与进度反馈
 - 可选的代谢相关指标输入
 - 透明的前端计分逻辑
+- 减脂、增肌健身、生活方式三种目标模式
+- 16 型专属综合评价与可复制 AI 咨询摘要
+- 数值范围校验和高风险情况安全分流
 - 类型外号、卡通形象和 SVG 分享卡
 - 候选题项库、专家评审表、认知访谈提纲、预注册草稿和验证研究方案
 
@@ -63,6 +66,12 @@ HBTI 目前只能用于产品探索、自我观察和研究设计演示。它不
 git clone https://github.com/WilliamClifton-dev/hbti-prototype.git
 cd hbti-prototype
 start index.html
+```
+
+运行零依赖逻辑测试：
+
+```powershell
+node --test tests/hbti.test.js
 ```
 ## HBTI Dimensions
 
@@ -108,7 +117,7 @@ What does **not** exist yet:
 - HBTI is not a diagnostic system
 - current scoring is heuristic, not empirically calibrated
 - type labels are useful for product expression, but continuous scores are likely more appropriate for research analysis
-- optional biomarker inputs are exploratory modifiers only
+- optional objective indicators are shown separately and do not alter the questionnaire-derived type
 
 ## Repository Structure
 
