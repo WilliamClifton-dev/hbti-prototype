@@ -9,12 +9,20 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/hbti-homepage-preview.png" alt="HBTI 中文首页预览" width="900" />
+  <img src="./docs/assets/hbti-all-types-preview.png" alt="HBTI 16 种低多边形结果角色总览" width="900" />
 </p>
+
+<p align="center"><sub>16 种类型均有对应中文外号、低多边形角色和可导出的结果卡。</sub></p>
 
 HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的开源研究原型。它不按胖瘦或传统体型贴标签，而是通过自我报告题目观察进食、食欲、恢复、压力和日常活动倾向，并生成易记的类型外号与卡通结果卡。
 
 **项目定位：研究支持的产品原型，不是医学诊断工具，也尚未获得医学或心理测量学验证。**
+
+## 界面预览
+
+<p align="center">
+  <img src="./docs/assets/hbti-homepage-preview.png" alt="HBTI 中文测试首页" width="900" />
+</p>
 
 ## 为什么值得体验
 
