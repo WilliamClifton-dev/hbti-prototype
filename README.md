@@ -21,7 +21,7 @@ HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的�
 ## 界面预览
 
 <p align="center">
-  <img src="./docs/assets/hbti-homepage-preview.png" alt="HBTI 中文测试首页" width="900" />
+  <img src="./docs/assets/hbti-homepage-preview-v2.png" alt="HBTI 当前中文测试首页" width="900" />
 </p>
 
 ## 为什么值得体验
