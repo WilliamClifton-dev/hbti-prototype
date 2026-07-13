@@ -32,3 +32,8 @@
   - Acceptance: All 16 types have concise summaries; users can select a goal, optionally add bounded local context, receive safety routing, and copy a structured AI consultation brief.
   - Verify: Run `node --test tests/hbti.test.js` and inspect desktop/mobile result screenshots.
   - Files: `app.js`, `styles.css`, `tests/hbti.test.js`, `README.md`, `docs/specs/hbti-assessment.md`
+
+- [x] Task: Add complete Chinese-English interface switching
+  - Acceptance: Chinese remains default; landing content, questionnaire, completion form, all 16 results, AI brief, and share-card output switch to English without losing progress or form state.
+  - Verify: Run `node --test tests/hbti.test.js`; inspect Chinese/English browser screenshots and the round-trip state assertion.
+  - Files: `index.html`, `hbti-i18n.js`, `app.js`, `assessment.css`, `tests/hbti.test.js`

@@ -31,6 +31,8 @@ The prototype must:
 - `assessment.css` -> landing and questionnaire flow styles
 - `guidance.css` -> goal, safety, and AI-handoff styles
 - `hbti-data.js` -> questionnaire, type narratives, and input configuration
+- `hbti-i18n.js` -> bilingual interface and result translations
+- `hbti-avatar.js` -> parametric low-poly SVG character generation
 - `app.js` -> scoring, validation, and result generation
 - `docs/specs/` -> feature and product specifications
 - `docs/decisions/` -> ADRs
@@ -101,6 +103,14 @@ Verification for this phase:
 - Characters contain no embedded nickname text, so result and share-card layouts cannot collide with labels.
 - The artwork stays readable at both the full result size and the 132 px share-card size.
 - The visual system is an engagement device only and does not imply medical validity or diagnostic categories.
+
+### Bilingual interface
+
+- Chinese is the default language on every fresh page load.
+- A visible `中文 / EN` segmented control switches the current page without reloading or storing a preference.
+- Static landing content, all 16 questions, optional inputs, validation messages, 16 result identities, goal guidance, AI brief, and downloadable share card follow the selected language.
+- Switching language preserves questionnaire progress and completed result data.
+- Both languages retain the same research-prototype and non-diagnostic boundaries.
 
 ## Open Questions
 

@@ -37,6 +37,7 @@ HBTI（`Health Biomarker Type Indicator`）是一个面向体重管理场景的�
 当前原型已经包含：
 
 - 一次一题的浏览器问卷与进度反馈
+- 默认中文、可即时切换 English 的完整双语界面
 - 可选的代谢相关指标输入
 - 透明的前端计分逻辑
 - 减脂、增肌健身、生活方式三种目标模式
@@ -128,6 +129,8 @@ What does **not** exist yet:
 ├─ assessment.css             # Landing and questionnaire flow styles
 ├─ guidance.css               # Goal, safety, and AI-handoff styles
 ├─ hbti-data.js               # Questions, type identities, and field configuration
+├─ hbti-i18n.js               # English translations and bilingual interface text
+├─ hbti-avatar.js             # Parametric low-poly SVG character generator
 ├─ app.js                     # Assessment logic and result rendering
 ├─ AGENTS.md                  # Project-level working rules
 ├─ docs/

@@ -1,5 +1,107 @@
 const quizEl = document.getElementById("quiz");
 const resultEl = document.getElementById("result");
+let currentLanguage = "zh";
+let lastResult = null;
+let completionSnapshot = null;
+
+function formatText(template, values = {}) {
+  return Object.entries(values).reduce(
+    (text, [key, value]) => text.replaceAll(`{${key}}`, String(value)),
+    template
+  );
+}
+
+function t(key, values) {
+  const template = TEXT[currentLanguage][key] ?? TEXT.zh[key] ?? key;
+  return typeof template === "string" ? formatText(template, values) : template;
+}
+
+function applyStaticTranslations() {
+  if (!document.documentElement) return;
+  document.documentElement.lang = currentLanguage === "en" ? "en" : "zh-CN";
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    if (!element.dataset.zhText) element.dataset.zhText = element.textContent.trim();
+    element.textContent = currentLanguage === "en" ? STATIC_EN[element.dataset.i18n] : element.dataset.zhText;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    if (!element.dataset.zhHtml) element.dataset.zhHtml = element.innerHTML;
+    element.innerHTML = currentLanguage === "en" ? STATIC_EN[element.dataset.i18nHtml] : element.dataset.zhHtml;
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    if (!element.dataset.zhAriaLabel) element.dataset.zhAriaLabel = element.getAttribute("aria-label");
+    element.setAttribute(
+      "aria-label",
+      currentLanguage === "en" ? STATIC_EN[element.dataset.i18nAriaLabel] : element.dataset.zhAriaLabel
+    );
+  });
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
+  });
+
+  document.title = currentLanguage === "en" ? "HBTI Metabolic Tendency Assessment" : "HBTI 代谢脾气测试";
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.content = currentLanguage === "en"
+      ? "A 16-question research prototype exploring eating, recovery, stress, and everyday activity tendencies."
+      : "16 道题，发现你的代谢脾气。HBTI 是一个观察进食、恢复、压力和日常活动倾向的开源研究原型。";
+  }
+}
+
+function captureCompletionState() {
+  if (quizState.phase !== "completion") return null;
+  return {
+    goal: document.querySelector('input[name="goal"]:checked')?.value,
+    profile: Object.fromEntries(PROFILE_FIELDS.map((field) => [field.id, document.getElementById(field.id)?.value || ""])),
+    biomarkers: Object.fromEntries(BIOMARKERS.map((field) => [field.id, document.getElementById(field.id)?.value || ""])),
+    sex: document.getElementById("sex")?.value || "",
+    trainingExperience: document.getElementById("trainingExperience")?.value || "",
+    riskFlags: Array.from(document.querySelectorAll('input[name="riskFlags"]:checked')).map((input) => input.value),
+    openDetails: Array.from(document.querySelectorAll(".biomarker-details")).map((details) => details.open)
+  };
+}
+
+function restoreCompletionState(state) {
+  if (!state) return;
+  const goal = document.querySelector(`input[name="goal"][value="${state.goal}"]`);
+  if (goal) goal.checked = true;
+  for (const [id, value] of Object.entries({ ...state.profile, ...state.biomarkers })) {
+    const input = document.getElementById(id);
+    if (input) input.value = value;
+  }
+  if (document.getElementById("sex")) document.getElementById("sex").value = state.sex;
+  if (document.getElementById("trainingExperience")) {
+    document.getElementById("trainingExperience").value = state.trainingExperience;
+  }
+  document.querySelectorAll('input[name="riskFlags"]').forEach((input) => {
+    input.checked = state.riskFlags.includes(input.value);
+  });
+  document.querySelectorAll(".biomarker-details").forEach((details, index) => {
+    details.open = Boolean(state.openDetails[index]);
+  });
+}
+
+function setLanguage(language) {
+  if (!TEXT[language] || language === currentLanguage) return;
+  const completionState = captureCompletionState();
+  currentLanguage = language;
+  applyStaticTranslations();
+
+  if (quizState.phase === "completion") renderCompletionStep(completionState);
+  else if (quizState.phase === "question") renderQuestionStep();
+  else if (quizState.phase === "result") {
+    renderCompletionStep(completionSnapshot);
+    quizState.phase = "result";
+  }
+  if (lastResult) renderLocalizedResult();
+}
+
+function setupLanguageSwitcher() {
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  });
+  applyStaticTranslations();
+}
 
 const BIOMARKERS = [
   {
@@ -81,18 +183,21 @@ const RISK_FLAGS = {
 
 const quizState = {
   currentIndex: 0,
-  answers: {}
+  answers: {},
+  phase: "question"
 };
 
 function renderQuiz() {
   quizState.currentIndex = 0;
   quizState.answers = {};
+  quizState.phase = "question";
   renderQuestionStep();
 }
 
 function renderQuestionStep() {
-  const options = ["非常不同意", "不同意", "不确定", "同意", "非常同意"];
-  const question = QUESTIONS[quizState.currentIndex];
+  quizState.phase = "question";
+  const options = t("answers");
+  const question = getLocalizedQuestion(QUESTIONS[quizState.currentIndex], currentLanguage);
   const progress = Math.round(((quizState.currentIndex + 1) / QUESTIONS.length) * 100);
   const selectedValue = quizState.answers[question.id];
   let isAdvancing = false;
@@ -100,19 +205,19 @@ function renderQuestionStep() {
   quizEl.innerHTML = `
     <div class="quiz-header">
       <div>
-        <p class="eyebrow">第 ${quizState.currentIndex + 1} / ${QUESTIONS.length} 题</p>
-        <h2>凭最近 2 至 3 个月的真实状态回答</h2>
+        <p class="eyebrow">${t("questionProgress", { current: quizState.currentIndex + 1, total: QUESTIONS.length })}</p>
+        <h2>${t("questionHeading")}</h2>
       </div>
       <strong>${progress}%</strong>
     </div>
-    <div class="progress-track" aria-label="测试进度 ${progress}%">
+    <div class="progress-track" aria-label="${t("progressLabel", { progress })}">
       <span style="width:${progress}%"></span>
     </div>
     <article class="question-step">
-      <p class="question-kicker">不要选理想中的自己</p>
+      <p class="question-kicker">${t("questionKicker")}</p>
       <h3 class="question-step-title">${question.title}</h3>
       <p class="dimension-copy">${question.hint}</p>
-      <div class="answer-list" role="group" aria-label="请选择符合程度">
+      <div class="answer-list" role="group" aria-label="${t("answerGroup")}">
         ${options
           .map(
             (option, index) => `
@@ -131,8 +236,8 @@ function renderQuestionStep() {
       </div>
     </article>
     <div class="quiz-nav">
-      <button class="secondary" id="previous-question" type="button" ${quizState.currentIndex === 0 ? "disabled" : ""}>上一题</button>
-      <span>选择后自动进入下一题</span>
+      <button class="secondary" id="previous-question" type="button" ${quizState.currentIndex === 0 ? "disabled" : ""}>${t("previous")}</button>
+      <span>${t("autoAdvance")}</span>
     </div>
   `;
 
@@ -169,21 +274,22 @@ function renderQuestionStep() {
   });
 }
 
-function renderCompletionStep() {
+function renderCompletionStep(savedState = null) {
+  quizState.phase = "completion";
   quizEl.innerHTML = `
     <div class="completion-panel">
-      <p class="eyebrow">16 / 16 已完成</p>
-      <h2>你的代谢脾气已经拼好了</h2>
-      <p class="question-copy">选择当前目标，结果会给出对应起步方向。其他资料均可选填，只在当前页面使用。</p>
+      <p class="eyebrow">${t("completed")}</p>
+      <h2>${t("completionTitle")}</h2>
+      <p class="question-copy">${t("completionCopy")}</p>
       <fieldset class="goal-picker">
-        <legend>你现在最想改善什么？</legend>
+        <legend>${t("goalLegend")}</legend>
         <div class="goal-options">
           ${Object.entries(GOALS)
             .map(
-              ([value, label], index) => `
+              ([value], index) => `
                 <label class="goal-option">
                   <input type="radio" name="goal" value="${value}" ${index === 0 ? "checked" : ""} />
-                  <span>${label}</span>
+                  <span>${getLocalizedGoal(value, currentLanguage)}</span>
                 </label>
               `
             )
@@ -191,84 +297,94 @@ function renderCompletionStep() {
         </div>
       </fieldset>
       <details class="biomarker-details">
-        <summary>选填基础情况（用于生成 AI 咨询摘要）</summary>
+        <summary>${t("profileSummary")}</summary>
         <div class="field-grid">
           ${PROFILE_FIELDS.map(
-            (field) => `
+            (sourceField) => {
+              const field = getLocalizedProfileField(sourceField, currentLanguage);
+              return `
               <div class="field">
-                <label for="${field.id}">${field.label}（${field.unit}）</label>
+                <label for="${field.id}">${field.label} (${field.unit})</label>
                 <input id="${field.id}" name="${field.id}" type="number" step="${field.step}" min="${field.min}" max="${field.max}" inputmode="decimal" />
-                <small>合理范围：${field.min} 至 ${field.max} ${field.unit}</small>
+                <small>${t("range", { min: field.min, max: field.max, unit: field.unit })}</small>
               </div>
-            `
+            `;
+            }
           ).join("")}
           <div class="field">
-            <label for="sex">生理性别</label>
+            <label for="sex">${t("sex")}</label>
             <select id="sex" name="sex">
-              <option value="">不填写</option>
-              <option value="female">女</option>
-              <option value="male">男</option>
-              <option value="other">其他 / 不便回答</option>
+              <option value="">${t("optional")}</option>
+              <option value="female">${t("female")}</option>
+              <option value="male">${t("male")}</option>
+              <option value="other">${t("otherSex")}</option>
             </select>
           </div>
           <div class="field">
-            <label for="trainingExperience">训练经验</label>
+            <label for="trainingExperience">${t("trainingExperience")}</label>
             <select id="trainingExperience" name="trainingExperience">
-              <option value="">不填写</option>
-              <option value="none">暂无规律训练</option>
-              <option value="beginner">少于 1 年</option>
-              <option value="regular">1 至 3 年</option>
-              <option value="experienced">3 年以上</option>
+              <option value="">${t("optional")}</option>
+              <option value="none">${t("trainingNone")}</option>
+              <option value="beginner">${t("trainingBeginner")}</option>
+              <option value="regular">${t("trainingRegular")}</option>
+              <option value="experienced">${t("trainingExperienced")}</option>
             </select>
           </div>
         </div>
       </details>
       <details class="biomarker-details">
-        <summary>选填客观指标（独立参考，不改变问卷类型）</summary>
+        <summary>${t("biomarkersSummary")}</summary>
         <div class="field-grid">
           ${BIOMARKERS.map(
-            (field) => `
+            (sourceField) => {
+              const field = getLocalizedBiomarker(sourceField, currentLanguage);
+              return `
               <div class="field">
                 <label for="${field.id}">${field.label}</label>
                 <input id="${field.id}" name="${field.id}" type="${field.type}" step="${field.step}" min="${field.min}" max="${field.max}" inputmode="decimal" />
                 <small>${field.hint}</small>
               </div>
-            `
+            `;
+            }
           ).join("")}
         </div>
       </details>
       <details class="biomarker-details risk-details">
-        <summary>选填安全情况（用于限制建议范围）</summary>
+        <summary>${t("risksSummary")}</summary>
         <div class="risk-options">
           ${Object.entries(RISK_FLAGS)
             .map(
-              ([value, label]) => `
+              ([value]) => `
                 <label class="risk-option">
                   <input type="checkbox" name="riskFlags" value="${value}" />
-                  <span>${label}</span>
+                  <span>${getLocalizedRisk(value, currentLanguage)}</span>
                 </label>
               `
             )
             .join("")}
         </div>
-        <p class="privacy-note">勾选后只显示安全分流提示，不用于诊断，也不会上传。</p>
+        <p class="privacy-note">${t("riskPrivacy")}</p>
       </details>
       <div class="form-errors hidden" id="form-errors" role="alert"></div>
       <div class="actions completion-actions">
-        <button class="secondary" id="reset-btn" type="button">重新作答</button>
-        <button class="primary result-button" id="submit-btn" type="button">查看我的 HBTI 结果</button>
+        <button class="secondary" id="reset-btn" type="button">${t("reset")}</button>
+        <button class="primary result-button" id="submit-btn" type="button">${t("viewResult")}</button>
       </div>
-      <p class="privacy-note">答案只在当前页面计算，不会上传或保存。</p>
+      <p class="privacy-note">${t("privacy")}</p>
     </div>
   `;
 
   document.getElementById("submit-btn").addEventListener("click", handleSubmit);
   document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+  restoreCompletionState(savedState);
 }
 
 function resetQuiz() {
   quizState.currentIndex = 0;
   quizState.answers = {};
+  quizState.phase = "question";
+  lastResult = null;
+  completionSnapshot = null;
   resultEl.classList.add("hidden");
   resultEl.innerHTML = "";
   renderQuestionStep();
@@ -292,13 +408,13 @@ function handleSubmit() {
     trainingExperience: document.getElementById("trainingExperience")?.value,
     riskFlags: Array.from(document.querySelectorAll('input[name="riskFlags"]:checked')).map((input) => input.value)
   };
-  const contextResult = normalizeUserContext(rawContext);
-  const biomarkerResult = normalizeNumericFields(rawBiomarkers, BIOMARKERS);
+  const contextResult = normalizeUserContext(rawContext, currentLanguage);
+  const biomarkerResult = normalizeNumericFields(rawBiomarkers, BIOMARKERS, currentLanguage);
   const errors = [...contextResult.errors, ...biomarkerResult.errors];
 
   if (errors.length > 0) {
     const errorEl = document.getElementById("form-errors");
-    errorEl.innerHTML = `<strong>请检查以下内容：</strong><ul>${errors.map((error) => `<li>${error}</li>`).join("")}</ul>`;
+    errorEl.innerHTML = `<strong>${t("checkContent")}</strong><ul>${errors.map((error) => `<li>${error}</li>`).join("")}</ul>`;
     errorEl.classList.remove("hidden");
     errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -306,14 +422,16 @@ function handleSubmit() {
 
   const result = scoreAnswers(quizState.answers, biomarkerResult.value);
   result.userContext = contextResult.value;
-  result.goalActions = recommendForGoal(result.dimensionResults, contextResult.value.goal);
-  result.aiBrief = buildAiBrief(result, contextResult.value);
-  renderResult(result);
+  result.biomarkers = biomarkerResult.value;
+  completionSnapshot = captureCompletionState();
+  lastResult = result;
+  quizState.phase = "result";
+  renderLocalizedResult();
   resultEl.classList.remove("hidden");
   resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function normalizeNumericFields(rawValues, fields) {
+function normalizeNumericFields(rawValues, fields, language = "zh") {
   const value = {};
   const errors = [];
 
@@ -326,7 +444,14 @@ function normalizeNumericFields(rawValues, fields) {
 
     const numericValue = Number(raw);
     if (!Number.isFinite(numericValue) || numericValue < field.min || numericValue > field.max) {
-      errors.push(`${field.label}应在 ${field.min} 至 ${field.max} 之间。`);
+      const localizedField = PROFILE_FIELDS.some((item) => item.id === field.id)
+        ? getLocalizedProfileField(field, language)
+        : getLocalizedBiomarker(field, language);
+      errors.push(
+        language === "en"
+          ? `${localizedField.label} must be between ${field.min} and ${field.max}.`
+          : `${localizedField.label}应在 ${field.min} 至 ${field.max} 之间。`
+      );
       value[field.id] = null;
       continue;
     }
@@ -336,8 +461,8 @@ function normalizeNumericFields(rawValues, fields) {
   return { isValid: errors.length === 0, errors, value };
 }
 
-function normalizeUserContext(rawContext = {}) {
-  const numericResult = normalizeNumericFields(rawContext, PROFILE_FIELDS);
+function normalizeUserContext(rawContext = {}, language = "zh") {
+  const numericResult = normalizeNumericFields(rawContext, PROFILE_FIELDS, language);
   const goal = Object.hasOwn(GOALS, rawContext.goal) ? rawContext.goal : "lifestyle";
   const allowedSex = ["", "female", "male", "other"];
   const allowedExperience = ["", "none", "beginner", "regular", "experienced"];
@@ -441,98 +566,48 @@ function getTypeIdentity(type) {
   };
 }
 
-function buildAvatarSvg(type, identity) {
-  const fuel = type[0] === "F"
-    ? { bg: "#dfece7", plane: "#c4dcd4", accent: "#26736b", light: "#53a59a" }
-    : { bg: "#f1e7dc", plane: "#e3d0bc", accent: "#9a593d", light: "#c9825d" };
-  const appetite = type[1] === "H"
-    ? { coat: "#315f63", coatLight: "#4f8183", detail: "#d9ede7" }
-    : { coat: "#8b4f55", coatLight: "#b06a70", detail: "#f2d8c4" };
-  const recovery = type[2] === "R"
-    ? { hair: "#263b3d", hairLight: "#52696a", tilt: 0 }
-    : { hair: "#4a3637", hairLight: "#755459", tilt: -5 };
-  const active = type[3] === "N";
-  const typeIndex = Object.keys(TYPE_IDENTITIES).indexOf(type);
-  const skin = typeIndex % 3 === 0
-    ? { base: "#d9a47f", light: "#efc29e", shade: "#b97d5f" }
-    : typeIndex % 3 === 1
-      ? { base: "#ecc4a5", light: "#f5d8bf", shade: "#c99170" }
-      : { base: "#c88967", light: "#dfa985", shade: "#9e654f" };
-
-  const hairMarkup = typeIndex % 4 === 0
-    ? `<polygon points="99,91 119,52 161,43 195,67 184,93 151,73 122,91" fill="${recovery.hair}" />
-       <polygon points="119,52 161,43 151,73 122,91" fill="${recovery.hairLight}" />`
-    : typeIndex % 4 === 1
-      ? `<polygon points="98,91 109,55 148,42 192,59 199,91 174,74 143,67 119,94" fill="${recovery.hair}" />
-         <polygon points="109,55 148,42 143,67 119,94" fill="${recovery.hairLight}" />`
-      : typeIndex % 4 === 2
-        ? `<polygon points="97,94 102,61 135,43 180,48 202,76 187,99 168,70 125,76" fill="${recovery.hair}" />
-           <polygon points="102,61 135,43 125,76 97,94" fill="${recovery.hairLight}" />`
-        : `<polygon points="96,91 119,49 154,40 194,62 201,88 175,72 142,67 117,94" fill="${recovery.hair}" />
-           <polygon points="119,49 154,40 142,67 117,94" fill="${recovery.hairLight}" />`;
-
-  const expressionMarkup = type[1] === "C"
-    ? `<polygon points="122,110 135,106 134,111" fill="#263536" />
-       <polygon points="162,106 176,110 163,111" fill="#263536" />
-       <polyline points="137,133 149,139 164,132" fill="none" stroke="#874d43" stroke-width="3" />`
-    : `<polygon points="121,107 134,107 132,112" fill="#263536" />
-       <polygon points="163,107 176,107 165,112" fill="#263536" />
-       <polyline points="137,134 150,137 163,133" fill="none" stroke="#874d43" stroke-width="3" />`;
-
-  const propMarkup = active
-    ? `<g transform="translate(5 -2)">
-         <polygon points="211,154 238,140 248,151 226,169" fill="${fuel.light}" />
-         <polygon points="238,140 252,144 248,151" fill="${fuel.accent}" />
-         <polygon points="218,146 226,125 234,141" fill="#e3b84f" />
-         <polygon points="226,125 241,136 234,141" fill="#f2cf63" />
-       </g>`
-    : `<g>
-         <polygon points="210,135 239,145 235,184 217,199 202,180 201,145" fill="#d8b658" />
-         <polygon points="201,145 220,153 217,199 202,180" fill="#b8943e" />
-         <polygon points="220,153 239,145 235,184 217,199" fill="#e8cd78" />
-         <polyline points="210,168 217,175 231,157" fill="none" stroke="#405b58" stroke-width="4" />
-       </g>`;
-
-  const postureTransform = `rotate(${recovery.tilt} 150 174)`;
-
-  return `
-    <svg viewBox="0 0 280 280" role="img" aria-label="${type} ${identity.nickname}">
-      <rect width="280" height="280" fill="${fuel.bg}" />
-      <polygon points="0,0 112,0 50,96 0,130" fill="${fuel.plane}" />
-      <polygon points="280,0 280,116 221,75" fill="${fuel.light}" opacity="0.42" />
-      <polygon points="0,235 112,197 280,231 280,280 0,280" fill="#ffffff" opacity="0.58" />
-      <ellipse cx="151" cy="246" rx="83" ry="12" fill="#536260" opacity="0.13" />
-      <g transform="${postureTransform}">
-        <polygon points="114,143 174,143 190,207 99,207" fill="${appetite.coat}" />
-        <polygon points="114,143 144,150 142,207 99,207" fill="${appetite.coatLight}" />
-        <polygon points="144,150 174,143 190,207 142,207" fill="${appetite.coat}" />
-        <polygon points="132,142 145,159 157,142" fill="${appetite.detail}" />
-        <polygon points="83,155 114,143 107,174 72,187 65,177" fill="${appetite.coatLight}" />
-        <polygon points="72,187 107,174 101,186 74,197 60,188 65,177" fill="${skin.base}" />
-        <polygon points="174,143 203,157 219,142 227,151 205,180 184,171" fill="${appetite.coat}" />
-        <polygon points="219,142 227,151 239,145 232,133" fill="${skin.light}" />
-        <polygon points="111,205 143,205 137,239 101,239" fill="#33494a" />
-        <polygon points="143,205 182,205 196,239 158,239" fill="#263b3d" />
-        <polygon points="101,239 137,239 134,249 92,249" fill="${fuel.accent}" />
-        <polygon points="158,239 196,239 205,249 162,249" fill="${fuel.accent}" />
-        <polygon points="124,136 162,136 159,151 130,151" fill="${skin.base}" />
-        <polygon points="102,80 126,61 174,65 194,89 181,132 153,145 119,134 98,109" fill="${skin.base}" />
-        <polygon points="102,80 145,69 143,140 119,134 98,109" fill="${skin.light}" />
-        <polygon points="145,69 174,65 194,89 181,132 153,145 143,140" fill="${skin.base}" />
-        <polygon points="181,96 194,89 188,119 178,124" fill="${skin.shade}" />
-        <polygon points="143,98 153,119 142,126" fill="${skin.shade}" />
-        ${hairMarkup}
-        ${expressionMarkup}
-        ${propMarkup}
-      </g>
-      <polygon points="32,49 43,30 54,49 43,67" fill="${fuel.accent}" opacity="0.78" />
-      <polygon points="237,76 245,63 253,76 245,89" fill="${appetite.detail}" opacity="0.9" />
-    </svg>
-  `;
+function renderLocalizedResult() {
+  if (!lastResult) return;
+  const identityText = getLocalizedIdentity(lastResult.type, currentLanguage);
+  const localized = {
+    ...lastResult,
+    identity: {
+      ...identityText,
+      avatarSvg: buildAvatarSvg(lastResult.type, identityText)
+    },
+    summary: getLocalizedSummary(lastResult.type, currentLanguage),
+    dimensionResults: lastResult.dimensionResults.map((dimension) =>
+      getLocalizedDimension(dimension, currentLanguage)
+    )
+  };
+  localized.goalActions = recommendForGoal(localized.dimensionResults, localized.userContext.goal, currentLanguage);
+  localized.biomarkerNotes = summarizeBiomarkers(localized.biomarkers, currentLanguage);
+  localized.aiBrief = buildAiBrief(localized, localized.userContext, currentLanguage);
+  renderResult(localized);
 }
 
-function recommendForGoal(dimensionResults, goal) {
+function recommendForGoal(dimensionResults, goal, language = "zh") {
   const chosen = Object.fromEntries(dimensionResults.map((item) => [item.key, item.chosen]));
+  if (language === "en") {
+    const recommendations = {
+      "fat-loss": [
+        chosen.HC === "C" ? "Reduce exposure to highly rewarding food cues before tightening calorie targets." : "Use your stable hunger rhythm to build regular meals with a clear protein source.",
+        chosen.ND === "D" ? "Use a conservative pace and monitor steps, fatigue, and training quality." : "Protect daily steps and low-intensity movement rather than relying only on workouts.",
+        chosen.RW === "W" ? "Make sleep and stress recovery the first priority." : "Maintain regular recovery and do not treat current tolerance as unlimited capacity."
+      ],
+      fitness: [
+        chosen.RW === "W" ? "Stabilize sleep before gradually increasing training volume or intensity." : "Progress training consistently while reviewing recovery each week.",
+        chosen.FS === "S" ? "Place more carbohydrate around training and combine it with protein and fiber." : "Use stable meals around training and avoid prolonged low energy intake.",
+        chosen.ND === "D" ? "Activity outside training may drop with fatigue, so monitor daily steps too." : "Use your active tendency without treating extra movement as a substitute for recovery."
+      ],
+      lifestyle: [
+        chosen.RW === "W" ? "Fix a consistent wake time and a short pre-sleep decompression routine." : "Maintain a stable sleep window and keep observing recovery.",
+        chosen.HC === "C" ? "Track one week of stress, situations, and craving triggers." : "Maintain regular meals and continue using your satiety feedback.",
+        chosen.ND === "D" ? "Set an achievable minimum step target instead of trying to double activity suddenly." : "Keep walking and incidental movement as part of your daily foundation."
+      ]
+    };
+    return recommendations[goal] || recommendations.lifestyle;
+  }
   const recommendations = {
     "fat-loss": [
       chosen.HC === "C" ? "先减少高奖励食物触发场景，再考虑热量调整。" : "利用稳定饥饿节律，建立固定正餐和蛋白质来源。",
@@ -554,7 +629,31 @@ function recommendForGoal(dimensionResults, goal) {
   return recommendations[goal] || recommendations.lifestyle;
 }
 
-function buildAiBrief(result, context) {
+function buildAiBrief(result, context, language = "zh") {
+  if (language === "en") {
+    const identity = getLocalizedIdentity(result.type, "en");
+    const summary = getLocalizedSummary(result.type, "en");
+    const sexLabels = { female: "Female", male: "Male", other: "Other / prefer not to say" };
+    const trainingLabels = {
+      none: "No regular training",
+      beginner: "Less than 1 year",
+      regular: "1 to 3 years",
+      experienced: "More than 3 years"
+    };
+    const profile = [
+      context.age !== null ? `Age: ${context.age} years` : null,
+      context.sex ? `Sex at birth: ${sexLabels[context.sex]}` : null,
+      context.height !== null ? `Height: ${context.height} cm` : null,
+      context.weight !== null ? `Weight: ${context.weight} kg` : null,
+      context.trainingExperience ? `Training experience: ${trainingLabels[context.trainingExperience]}` : null
+    ].filter(Boolean);
+    const risks = context.riskFlags.map((flag) => getLocalizedRisk(flag, "en"));
+    const riskInstruction = risks.length > 0
+      ? "I selected a safety condition above. Do not provide a specific calorie deficit or high-intensity training plan. Do not suggest stopping or changing medication. First explain which questions require a physician, registered dietitian, or qualified trainer."
+      : "Ask follow-up questions when information is missing. Do not diagnose disease, adjust medication, or replace professional medical judgment.";
+
+    return `My goal: ${getLocalizedGoal(context.goal, "en")}\nHBTI type: ${result.type} (${identity.nickname})\nSummary: ${summary}\nBackground: ${profile.length > 0 ? profile.join("; ") : "Not entered"}\nSafety context: ${risks.length > 0 ? risks.join("; ") : "No special context entered"}\n\nBased on this information:\n1. Provide a four-week starting framework for nutrition, activity, training, and sleep.\n2. Explain priorities and identify what information is still missing.\n3. Treat HBTI as a research prototype without completed medical or psychometric validation, not as a diagnosis.\n4. ${riskInstruction}`;
+  }
   const sexLabels = { female: "女", male: "男", other: "其他 / 不便回答" };
   const trainingLabels = {
     none: "暂无规律训练",
@@ -577,21 +676,29 @@ function buildAiBrief(result, context) {
   return `我的目标：${GOALS[context.goal]}\nHBTI 类型：${result.type}（${result.identity.nickname}）\n综合评价：${result.summary}\n基础情况：${profile.length > 0 ? profile.join("；") : "未填写"}\n安全情况：${risks.length > 0 ? risks.join("；") : "未填写特殊情况"}\n\n请基于以上信息：\n1. 给出未来 4 周饮食、活动、训练与睡眠的起步框架。\n2. 按优先级解释每项建议，并标注还缺少哪些信息。\n3. 把 HBTI 当作尚未完成医学和心理测量学验证的研究原型，不把类型当作诊断。\n4. ${riskInstruction}`;
 }
 
-function summarizeBiomarkers(biomarkers) {
+function summarizeBiomarkers(biomarkers, language = "zh") {
   const notes = [];
   const hasValue = (value) => Number.isFinite(value);
 
   if (hasValue(biomarkers.fastingGlucose) || hasValue(biomarkers.triglycerides) || hasValue(biomarkers.waist)) {
-    notes.push("你填写了糖代谢、脂代谢或腰围代理指标；当前仅并列展示，不改变 `F/S` 问卷结果。");
+    notes.push(language === "en"
+      ? "Glucose, lipid, or waist proxies were entered. They are shown separately and do not change the F/S questionnaire result."
+      : "你填写了糖代谢、脂代谢或腰围代理指标；当前仅并列展示，不改变 `F/S` 问卷结果。");
   }
   if (hasValue(biomarkers.restingHeartRate) || hasValue(biomarkers.sleepHours)) {
-    notes.push("你填写了恢复相关代理指标；当前仅并列展示，不改变 `R/W` 问卷结果。");
+    notes.push(language === "en"
+      ? "Recovery-related proxies were entered. They are shown separately and do not change the R/W questionnaire result."
+      : "你填写了恢复相关代理指标；当前仅并列展示，不改变 `R/W` 问卷结果。");
   }
   if (hasValue(biomarkers.dailySteps)) {
-    notes.push("你填写了步数数据；当前仅并列展示，不改变 `N/D` 问卷结果。");
+    notes.push(language === "en"
+      ? "Step-count data were entered. They are shown separately and do not change the N/D questionnaire result."
+      : "你填写了步数数据；当前仅并列展示，不改变 `N/D` 问卷结果。");
   }
   if (notes.length === 0) {
-    notes.push("本次结果完全来自问卷作答，没有加入额外指标修正。");
+    notes.push(language === "en"
+      ? "This result comes entirely from questionnaire responses; no objective indicator changed the score."
+      : "本次结果完全来自问卷作答，没有加入额外指标修正。");
   }
 
   return notes;
@@ -608,11 +715,11 @@ function createShareCardMarkup(result) {
 
   return `
     <section class="result-panel">
-      <h3>分享结果卡</h3>
+      <h3>${t("shareCard")}</h3>
       <div class="share-card" id="share-card">
         <div class="share-header">
           <div>
-            <div class="share-mark">HBTI 结果卡</div>
+            <div class="share-mark">${t("shareMark")}</div>
             <h4 class="share-type">${result.identity.nickname}</h4>
             <p class="share-subtitle">${result.type} · ${result.identity.archetype}</p>
           </div>
@@ -631,18 +738,19 @@ function createShareCardMarkup(result) {
           </div>
         </div>
         <div class="share-footer">
-          <span>研究原型，不用于医疗诊断</span>
-          <span>四维行为与代谢倾向摘要</span>
+          <span>${t("researchFooter")}</span>
+          <span>${t("dimensionFooter")}</span>
         </div>
       </div>
       <div class="share-actions">
-        <button class="secondary" id="download-share-card" type="button">下载中文分享卡</button>
+        <button class="secondary" id="download-share-card" type="button">${t("downloadCard")}</button>
       </div>
     </section>
   `;
 }
 
-function buildShareCardSvg(result) {
+function buildShareCardSvg(result, language = currentLanguage) {
+  const localizedText = (key) => TEXT[language][key] ?? TEXT.zh[key];
   const topDimensions = result.dimensionResults
     .map((item) => ({
       label: item.chosen === item.left ? item.leftLabel : item.rightLabel,
@@ -655,8 +763,8 @@ function buildShareCardSvg(result) {
     "<svg ",
     '<svg x="86" y="120" width="250" height="250" '
   );
-  const oneLinerLines = wrapSvgText(result.identity.oneLiner, 28);
-  const summaryLines = wrapSvgText(result.summary, 30);
+  const oneLinerLines = wrapSvgText(result.identity.oneLiner, language === "en" ? 42 : 28);
+  const summaryLines = wrapSvgText(result.summary, language === "en" ? 50 : 30);
   const metricLines = topDimensions
     .map(
       (item, index) =>
@@ -693,15 +801,15 @@ function buildShareCardSvg(result) {
       <rect x="40" y="40" width="1120" height="550" rx="28" fill="none" stroke="rgba(31,42,33,0.15)" stroke-dasharray="8 8" />
       <rect x="86" y="120" width="250" height="250" rx="28" fill="rgba(255,255,255,.72)" stroke="rgba(31,42,33,.12)" />
       ${avatarSvg}
-      <text x="380" y="118" font-size="20" font-weight="800" letter-spacing="4" fill="#63798a">HBTI 代谢脾气</text>
-      <text x="380" y="190" font-size="64" font-weight="800" fill="#1f2a21">${escapeXml(result.identity.nickname)}</text>
+      <text x="380" y="118" font-size="20" font-weight="800" letter-spacing="4" fill="#63798a">${localizedText("svgMark")}</text>
+      <text x="380" y="190" font-size="${language === "en" ? 52 : 64}" font-weight="800" fill="#1f2a21">${escapeXml(result.identity.nickname)}</text>
       <text x="380" y="232" font-size="30" font-weight="700" fill="#29465b">${escapeXml(
         `${result.type} · ${result.identity.archetype}`
       )}</text>
       ${oneLinerMarkup}
       ${metricLines}
       ${summaryMarkup}
-      <text x="86" y="560" font-size="18" fill="#5a665d">研究原型，仅用于自我观察与研究展示。</text>
+      <text x="86" y="560" font-size="18" fill="#5a665d">${localizedText("svgDisclaimer")}</text>
       <text x="820" y="560" font-size="18" fill="#5a665d">Health Biomarker Type Indicator</text>
     </svg>
   `;
@@ -718,6 +826,21 @@ function escapeXml(value) {
 
 function wrapSvgText(value, size) {
   const text = String(value);
+  if (text.includes(" ")) {
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/)) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (candidate.length > size && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
   const lines = [];
   let buffer = "";
 
@@ -743,7 +866,7 @@ function setupShareCardDownload(result) {
   }
 
   button.addEventListener("click", () => {
-    const svg = buildShareCardSvg(result);
+    const svg = buildShareCardSvg(result, currentLanguage);
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -769,7 +892,7 @@ function setupAiBriefCopy(result) {
       textarea.select();
       document.execCommand("copy");
     }
-    button.textContent = "已复制，可粘贴给 AI";
+    button.textContent = t("copiedBrief");
   });
 }
 
@@ -777,7 +900,7 @@ function renderResult(result) {
   const hasRiskFlags = result.userContext.riskFlags.length > 0;
   resultEl.innerHTML = `
     <div>
-      <p class="eyebrow">你的 HBTI</p>
+      <p class="eyebrow">${t("yourHbti")}</p>
       <div class="type-badge">${result.type}</div>
       <div class="hero-card">
         <section class="avatar-card">
@@ -788,7 +911,7 @@ function renderResult(result) {
         <section class="identity-card">
           <p class="archetype">${result.identity.archetype}</p>
           <h2 class="nickname">${result.identity.nickname}</h2>
-          <p class="result-copy">四维组合编码：${result.type}</p>
+          <p class="result-copy">${t("codeLabel", { type: result.type })}</p>
           <div class="trait-chips">
             ${result.identity.vibe.map((tag) => `<span>${tag}</span>`).join("")}
           </div>
@@ -797,11 +920,11 @@ function renderResult(result) {
         </section>
       </div>
       <div class="notice">
-        本类型仅由问卷启发式评分生成；可选客观指标独立展示，不参与类型判定。本结果不代表临床诊断、疾病分层或医疗建议。
+        ${t("resultNotice")}
       </div>
       ${
         hasRiskFlags
-          ? `<div class="notice safety-notice"><strong>安全分流：</strong>你勾选了需要专业判断的情况。以下内容只保留一般健康教育方向，不提供具体热量缺口、高强度训练或药物建议。</div>`
+          ? `<div class="notice safety-notice"><strong>${t("safetyTitle")}</strong> ${t("safetyNotice")}</div>`
           : ""
       }
     </div>
@@ -820,23 +943,23 @@ function renderResult(result) {
         .join("")}
     </div>
     <section class="result-panel">
-      <p class="eyebrow">${GOALS[result.userContext.goal]}</p>
-      <h3>针对当前目标的起步动作</h3>
+      <p class="eyebrow">${getLocalizedGoal(result.userContext.goal, currentLanguage)}</p>
+      <h3>${t("goalActions")}</h3>
       <ul>
         ${result.goalActions.map((tip) => `<li>${tip}</li>`).join("")}
       </ul>
     </section>
     <section class="result-panel ai-brief-panel">
-      <p class="eyebrow">继续咨询</p>
-      <h3>复制这份摘要去问 AI</h3>
-      <p class="dimension-copy">摘要包含目标、类型、基础情况与安全边界。AI 仍可能出错，涉及疾病、用药或明显不适时应咨询专业人员。</p>
-      <textarea id="ai-brief" readonly aria-label="可复制给 AI 的 HBTI 咨询摘要">${escapeXml(result.aiBrief)}</textarea>
+      <p class="eyebrow">${t("continueConsultation")}</p>
+      <h3>${t("copyHeading")}</h3>
+      <p class="dimension-copy">${t("copyDescription")}</p>
+      <textarea id="ai-brief" readonly aria-label="${t("aiBriefLabel")}">${escapeXml(result.aiBrief)}</textarea>
       <div class="share-actions">
-        <button class="primary" id="copy-ai-brief" type="button">复制 AI 咨询摘要</button>
+        <button class="primary" id="copy-ai-brief" type="button">${t("copyBrief")}</button>
       </div>
     </section>
     <section class="result-panel">
-      <h3>本次指标使用说明</h3>
+      <h3>${t("indicatorNotes")}</h3>
       <ul>
         ${result.biomarkerNotes.map((tip) => `<li>${tip}</li>`).join("")}
       </ul>
@@ -848,4 +971,5 @@ function renderResult(result) {
   setupAiBriefCopy(result);
 }
 
+setupLanguageSwitcher();
 renderQuiz();

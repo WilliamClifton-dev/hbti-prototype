@@ -8,6 +8,35 @@
   gap: 18px;
 }
 
+.hero-controls,
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-switch {
+  padding: 3px;
+  border: 1px solid rgba(99, 121, 138, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.language-switch button {
+  min-width: 44px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.language-switch button[aria-pressed="true"] {
+  background: var(--strong);
+  color: #fff;
+}
+
 .prototype-badge {
   display: inline-flex;
   align-items: center;
@@ -406,6 +435,11 @@ h1,
 @media (max-width: 720px) {
   .hero-topline {
     flex-wrap: wrap;
+  }
+
+  .hero-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 
   h1 {
